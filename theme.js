@@ -2,9 +2,8 @@
 (function () {
   var KEY = 'etrog-theme', root = document.documentElement, mq = null;
   try { mq = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
-  function ck() { try { var m = document.cookie.match(/(?:^|; )etrog-theme=(dark|light)/); return m ? m[1] : null; } catch (e) { return null; } }
-  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} try { document.cookie = KEY + '=' + v + '; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {} }
-  function saved() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v === 'dark' || v === 'light' ? v : ck(); }
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function saved() { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} return v === 'dark' || v === 'light' ? v : null; }
   function device() { return mq && mq.matches ? 'dark' : 'light'; }
   function current() { return saved() || device(); }
   var F = 'invert(1) hue-rotate(180deg)';
