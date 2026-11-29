@@ -5,6 +5,7 @@
 <title>לוח שריוני אולמות · מגמת תמ״א</title>
 <meta name="theme-color" content="#f6f7fb"><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="theme.css"><script src="theme.js"></script>
 <style>
 :root{--ink:#202739;--muted:#737c8e;--line:#e6e9f1;--blue:#4863da;--glass:rgba(255,255,255,.88);--shilo:#f7e6c8;--shilo-t:#8a6420;--negev:#b9791d;--negev-t:#fff}
 *{box-sizing:border-box}
@@ -43,14 +44,17 @@ h1{font-size:clamp(26px,6vw,38px);letter-spacing:-1px;line-height:1.2;margin:0 0
 .flag{font-size:11px;color:var(--muted)}
 .done{font-size:11px;color:#2f7a55;font-weight:700}
 .foot{font-size:12px;color:var(--muted);margin:24px 4px 0;line-height:1.7}
+.req-cta{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:30px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;margin:0 0 16px;font-size:15px}
+html[data-theme=dark] .req-cta{color:#12151f}
 .empty{text-align:center;color:var(--muted);padding:30px 0}
 </style>
 </head>
 <body>
 <main>
-<header><a href="/"><img class="logo" src="/logo.png" alt="סמל קורס אתרוג"><div class="brand">קורס אתרוג מגמת תמ״א<small>מחזור ל״ו</small></div></a></header>
+<header><a href="/"><img class="logo" src="/logo.png" alt="סמל קורס אתרוג"><div class="brand">קורס אתרוג מגמת תמ״א<small>מחזור ל״ו</small></div></a><button class="theme-btn" id="themeBtn" type="button" aria-label="מצב כהה או בהיר">🌙</button></header>
 <h1>לוח שריוני אולמות</h1>
 <p class="sub">שריוני אולמות להרצאות ולאירועים, לפי טבלת המעקב.</p>
+<a class="req-cta" href="request/">＋ בקשת שריון אולם חדש</a>
 <div id="next"></div>
 <div class="tabs" id="tabs" role="group" aria-label="סינון">
 <button data-f="up" aria-pressed="true">קרובים</button>

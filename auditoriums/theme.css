@@ -1,0 +1,13 @@
+:root{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark;--ink:#e8ebf4;--muted:#9aa3b8;--line:#2d3448;--blue:#8da2ff;--glass:rgba(30,35,52,.92);--shilo:#4a3a1c;--shilo-t:#f3d9a0}
+html[data-theme=dark] body{background:#12151f}
+html[data-theme=dark] body:before{background:radial-gradient(ellipse at 85% 0%,#1d2750 0,transparent 47%),radial-gradient(ellipse at 0% 40%,#2a2314 0,transparent 40%)}
+html[data-theme=dark] .tabs button,html[data-theme=dark] .card,html[data-theme=dark] .next{border-color:#2d3448}
+html[data-theme=dark] .tabs button{background:#1c2132}
+html[data-theme=dark] .tabs button[aria-pressed=true]{background:#e8ebf4;color:#12151f}
+html[data-theme=dark] .day{background:#242b45}
+html[data-theme=dark] .card.past .day{background:#1f3a2e}
+html[data-theme=dark] .hl{background:#5c5112;color:#fff}
+html[data-theme=dark] .row,html[data-theme=dark] .contact{color:#c5cbdb}
+html[data-theme=dark] .logo{background:#fff;border-radius:10px;padding:2px}
+.theme-btn{margin-inline-start:auto;border:1px solid var(--line);background:var(--glass);width:42px;height:42px;border-radius:50%;font-size:19px;line-height:1;display:grid;place-items:center;padding:0}
