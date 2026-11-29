@@ -106,7 +106,15 @@ function tt(){let[e,t]=(0,_.useState)(Be?`summary`:(()=>{try{return localStorage
 <div id="tov" style="display:none"><div id="thole"></div></div><div id="tpop" style="display:none"></div><div id="ttoast"></div>
 <script>(function(){
 var ST=[
- {s:'.theme-switch',t:'שלום',d:'זה אתר הדיווחים בתרגול. עוברים על שליחת דיווח ועל מסך החיילים שלי.',k:'next'}
+ {s:'textarea[placeholder^="הדביקו"]',t:'הדבקה מווטסאפ',d:'יש דיווח מהקבוצה? מדביקים כאן והשדות מתמלאים לבד. כאן נמלא ידנית.',k:'next'},
+ {s:'input[type=date]',t:'תאריך',d:'התאריך של האירוע. כברירת מחדל היום.',k:'next'},
+ {s:'input[placeholder^="הקלידו או בחרו מפקד"]',t:'מי מדווח',d:'בוחרים את שם המפקד המדווח מהרשימה.',k:'next'},
+ {s:'input[placeholder^="הקלידו שם"]',t:'שמות החיילים',d:'מקלידים ובוחרים חייל או כמה חיילים מהרשימה.',k:'next'},
+ {s:'textarea[placeholder="מה קרה בדיוק"]',t:'הדיווח',d:'כותבים בקצרה מה קרה. תאריך, מפקד, חייל ודיווח הם שדות חובה.',k:'next'},
+ {s:'main button.btn',t:'שליחה',d:'אחרי שכל השדות מלאים לוחצים שליחת דיווח. בתרגול לא נשלח דבר באמת.',k:'next'},
+ {s:'.bottom-nav .nav-btn:nth-of-type(2)',t:'החיילים שלי',d:'עוברים למסך של הצוות שלך. לחצו.',k:'tap'},
+ {s:'select.input',t:'מי אתם',d:'בוחרים את השם שלכם ולוחצים המשך.',k:'next'},
+ {s:'.mine .card, main .card',t:'הדיווחים על החיילים שלך',d:'כאן רואים לפי שבוע את כל הדיווחים על החיילים בצוות. אפשר לדפדף בין שבועות.',k:'next'}
 ];
 var i=0,el=null,$=function(s){return document.querySelector(s)};
 function toast(t){var x=$('#ttoast');x.textContent=t;x.style.display='block';setTimeout(function(){x.style.display='none'},2200)}
