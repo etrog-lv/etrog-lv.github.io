@@ -50,7 +50,8 @@
     if (c[0] > 240 && c[1] > 240 && c[2] > 240 && a < 1) return [255, 255, 255, a * .1];
     var out;
     if (kind === 'text') {
-      if (l < .5) { out = hx(s < .35 ? 222 : H, s < .35 ? .22 : Math.min(.75, Math.max(.5, s)), l < .3 ? 1 - l * .45 - .02 : .74); }
+      if (s >= .3 && l < .72) { out = hx(H, Math.min(.9, Math.max(.5, s)), .74); }
+      else if (l < .5) { out = hx(s < .35 ? 222 : H, s < .35 ? .22 : Math.min(.75, Math.max(.5, s)), l < .3 ? 1 - l * .45 - .02 : .74); }
       else out = hx(s < .35 ? 222 : H, s < .35 ? .2 : s, l);
       if (hsl(out[0], out[1], out[2])[2] < .6) out = hx(H, .6, .76);
     } else {
@@ -75,14 +76,18 @@
   }
   function ruleCss(rule) {
     var st = rule.style, parts = [], hasBg = false, i, p, v;
-    for (i = 0; i < st.length; i++) { p = st[i]; v = st.getPropertyValue(p); if (/^background/.test(p) && /gradient|#|rgb/.test(v)) { var cs = v.match(CR) || []; for (var k = 0; k < cs.length; k++) { var c = pc(cs[k]); if (c && accent(c)) hasBg = true; } } }
+    var clipText = /text/.test(st.getPropertyValue('background-clip') + st.getPropertyValue('-webkit-background-clip'));
+    for (i = 0; i < st.length; i++) { p = st[i]; v = st.getPropertyValue(p); if (!clipText && /^background/.test(p) && /gradient|#|rgb/.test(v)) { var cs = v.match(CR) || []; for (var k = 0; k < cs.length; k++) { var c = pc(cs[k]); if (c && accent(c)) hasBg = true; } } }
     for (i = 0; i < st.length; i++) {
       p = st[i]; v = st.getPropertyValue(p);
       if (!v || /shadow|filter|^-webkit-text-fill/.test(p)) continue;
-      if (v.indexOf('var(') >= 0) continue;
+      if (v.indexOf('var(') >= 0) {
+        if (p === 'color' && !hasBg) { try { var el0 = document.querySelector(rule.selectorText); if (el0) { var cc = pc(getComputedStyle(el0).color); if (cc && !(cc[0] > 200 && cc[1] > 200 && cc[2] > 200)) parts.push('color:' + fc(mapc(cc, 'text')) + '!important'); } } catch (e) {} }
+        continue;
+      }
       if (!(/^--/.test(p) || /color|background|border|outline|fill|stroke/.test(p))) continue;
       if (!CR.test(v)) { CR.lastIndex = 0; continue; } CR.lastIndex = 0;
-      var kind = /^(border|outline)/.test(p) ? 'border' : (p === 'color' || p === '-webkit-text-fill-color' || /^--.*(ink|text|mut|fg)/.test(p) || p === 'fill' || p === 'stroke') ? 'text' : 'bg';
+      var kind = clipText && /^background/.test(p) ? 'text' : /^(border|outline)/.test(p) ? 'border' : (p === 'color' || p === '-webkit-text-fill-color' || /^--.*(ink|text|mut|fg)/.test(p) || p === 'fill' || p === 'stroke') ? 'text' : 'bg';
       if (kind === 'text' && p === 'color' && hasBg) continue;
       if (/^--/.test(p) && kind === 'bg' && /(^--p$|primary|accent)/.test(p)) { parts.push(p + ':' + convVal(v, 'text') + '!important'); continue; }
       parts.push(p + ':' + convVal(v, kind) + '!important');
