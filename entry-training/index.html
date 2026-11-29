@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'"><script>(function(){window.__net=[];window.__blocked=[];
+function res(o,c){return Promise.resolve({ok:!c||c<400,status:c||200,json:function(){return Promise.resolve(o)}})}
+window.fetch=function(u,o){o=o||{};var m=(o.method||'GET').toUpperCase();var p=String(u).replace(/^https?:\/\/[^\/]+/,'').split('?')[0];window.__net.push(m+' '+p);
+ if(p==='/api/submit'&&m==='POST'){try{var b=JSON.parse(o.body);if(!b.n||!b.p)return res({ok:false,error:'invalid',fields:['n']},400)}catch(e){}return res({ok:true})}
+ window.__blocked.push(m+' '+u);return res({error:'practice'},400)};
+window.XMLHttpRequest=function(){throw new Error('blocked')};navigator.sendBeacon=function(){window.__blocked.push('beacon');return false};
+window.WebSocket=function(){throw new Error('blocked')};window.EventSource=function(){throw new Error('blocked')};
+try{Object.defineProperty(navigator,'serviceWorker',{value:undefined})}catch(e){}
+var mem=function(){var d={};return{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}}}};
+Object.defineProperty(window,'sessionStorage',{value:mem()});Object.defineProperty(window,'localStorage',{value:mem()});})();</script>
+<title>הדרכה · אישור כניסה לבה״ד 15</title><link rel="stylesheet" href="./common.css"></head>
+<body><div id="trbn" style="position:sticky;top:0;z-index:40;background:#fff7ed;color:#9a3412;font:700 13px system-ui;text-align:center;padding:8px 10px;border-bottom:1px solid #fed7aa">מצב הדרכה · נתוני דוגמה · שום דבר לא נשמר ולא נשלח</div><div class="wrap">
+<div class="card hide" id="done"><h1>נשלח לאישור</h1><p class="sub">הבקשה עבור <b id="doneName"></b> התקבלה.</p><button class="btn" id="again" type="button">הוסף מבקר נוסף</button></div>
+<form class="card" id="form" autocomplete="off">
+<style>.form-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.form-title-row h1{margin:0}.icon-actions{display:flex;gap:8px;flex:none}.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:#f3e8ff;color:#6d28d9;border:1px solid #ddd6fe;text-decoration:none;cursor:pointer;padding:0;font:inherit;-webkit-tap-highlight-color:transparent}.icon-btn:active{background:#e9d5ff}.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<div class="form-title-row"><h1>בקשת אישור כניסה</h1><div class="icon-actions"><button class="icon-btn" id="clipBtn" type="button" aria-label="הדבקת הודעת אישור מהלוח" title="הדבקת הודעה מהלוח"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg></button><a class="icon-btn" href="#" onclick="return false" aria-label="ניהול אישורי כניסה" title="ניהול אישורי כניסה"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7.5" height="9" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"></rect><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"></rect><rect x="3" y="15" width="7.5" height="6" rx="1.5"></rect></svg></a></div></div><div class="pmsg hide" id="pmsg" role="status"></div>
+<div id="pconf" class="hide"><div class="pmsg">הטופס כבר מכיל פרטים. להחליף אותם בהודעה שהודבקה?</div><div class="row2"><button class="btn sm" id="pyes" type="button" style="width:100%">החלף</button><button class="btn sm sec" id="pno" type="button" style="width:100%">בטל</button></div></div>
+<div id="pbox" class="hide"><textarea id="pt" rows="3" placeholder="הדבק כאן את ההודעה"></textarea></div>
+<label for="d">תאריך הכניסה</label><input id="d" type="date" required>
+<div class="row2"><div><label for="from">משעה</label><div class="tm" id="from" dir="ltr" data-v="08:00"></div></div><div><label for="to">עד שעה</label><div class="tm" id="to" dir="ltr" data-v="22:00"></div></div></div>
+<label for="n">שם מלא</label><input id="n" required maxlength="80">
+<label for="p">מס׳ טלפון</label><input id="p" type="tel" inputmode="tel" required maxlength="30" dir="ltr" style="text-align:right">
+<label>אזרח/חייל</label><div class="seg" id="segC"><button type="button" data-v="אזרח" aria-pressed="false">אזרח</button><button type="button" data-v="חייל" aria-pressed="false">חייל</button></div>
+<div id="rankBox" class="hide"><label for="r">דרגה</label><input id="r" maxlength="40"></div>
+<div class="row2"><div><label for="i">מספר אישי / ת״ז</label><input id="i" inputmode="numeric" required maxlength="30"></div><div><label for="s">סיווג ביטחוני</label><input id="s" maxlength="20"></div></div>
+<label>רגלי/רכוב</label><div class="seg" id="segM"><button type="button" data-v="רגלי" aria-pressed="false">רגלי</button><button type="button" data-v="רכוב" aria-pressed="false">רכוב</button></div>
+<div id="carBox" class="hide"><label>רכב צבאי/אזרחי</label><div class="seg" id="segVk"><button type="button" data-v="צבאי" aria-pressed="false">צבאי</button><button type="button" data-v="אזרחי" aria-pressed="false">אזרחי</button></div>
+<label for="vn">מספר רכב</label><input id="vn" inputmode="numeric" maxlength="30"><label for="vt">סוג וצבע רכב</label><input id="vt" maxlength="60"></div>
+<details><summary>פרטי ביקור (ברירת מחדל)</summary>
+<label for="u">יחידה אליה המבקר מגיע</label><input id="u" value="בה״ד 15" maxlength="80">
+<label>ליווי</label><div class="seg" id="segE"><button type="button" data-v="לא נדרש ליווי" aria-pressed="true">לא נדרש ליווי</button><button type="button" data-v="נדרש ליווי" aria-pressed="false">נדרש ליווי</button></div>
+<label for="w">סיבת הגעה</label><input id="w" value="הרצאה לקורס אתרוג" maxlength="120"></details>
+<div class="cbox hide" id="cbox" role="alert"><div id="ctxt"></div><button class="btn sm" id="cok" type="button" style="margin-top:10px">אישור, הנתונים נכונים</button></div>
+<div class="hp" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+<div class="err" id="err" role="alert"></div>
+<button class="btn" id="go" type="submit">שלח לאישור</button>
+</form></div><script type="module" src="./app-submit.js"></script><style>#tov{position:fixed;inset:0;z-index:50;pointer-events:none}#thole{position:absolute;border-radius:12px;box-shadow:0 0 0 9999px rgba(15,23,42,.6);outline:3px solid #fbbf24;transition:all .25s}
+#tpop{position:fixed;z-index:60;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:system-ui,sans-serif}
+#tpop h4{margin:0 0 4px;font-size:16px}#tpop p{margin:0 0 10px;font-size:14.5px;line-height:1.5}#tpop .h{color:#0e7490;font-weight:700;font-size:13px}#tpop .n{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#657080}
+#tpop button{width:auto;margin:0 0 0 6px;padding:8px 14px;border-radius:9px;font-size:14px;background:#e2e8f0;color:#1c2430;border:0;font-weight:700}#tpop .pri{background:#0e7490;color:#fff}
+#ttoast{position:fixed;top:48px;left:12px;right:12px;max-width:420px;margin:0 auto;background:#0f766e;color:#fff;border-radius:12px;padding:10px;font:700 14px system-ui;z-index:70;text-align:center;display:none}</style>
+<div id="tov" style="display:none"><div id="thole"></div></div><div id="tpop" style="display:none"></div><div id="ttoast"></div>
+<script>(function(){
+var ST=[
+ {s:'#clipBtn',t:'הדבקת הודעה',d:'יש הודעה מוכנה? לחצו על הלוח כדי להדביק אותה והטופס ימולא לבד. כאן נמלא ידנית.',k:'next'},
+ {s:'#d',t:'תאריך הכניסה',d:'בוחרים את יום הביקור.',k:'next'},
+ {s:'#n',t:'שם מלא',d:'שם המבקר. נסו להקליד שם לדוגמה.',k:'next'},
+ {s:'#p',t:'טלפון',d:'מספר טלפון של המבקר.',k:'next'},
+ {s:'#segC',t:'אזרח או חייל',d:'בחרו אזרח או חייל. אזרח צריך אישור מראש.',k:'next'},
+ {s:'#i',t:'מספר אישי או ת״ז',d:'מלאו מספר לדוגמה.',k:'next'},
+ {s:'#segM',t:'רגלי או רכוב',d:'אם רכוב, יתווספו פרטי הרכב.',k:'next'},
+ {s:'#go',t:'שליחה',d:'לוחצים שלח לאישור. התרגול לא שולח דבר באמת.',k:'tap',toast:'באימון זה לא נשלח ולא נשמר באמת'},
+ {s:'#doneName',t:'נשלח',d:'כך נראה מסך הצלחה. בפועל הבקשה מחכה לאישור מנהל.',k:'next'}
+];
+var i=0,el=null,$=function(s){return document.querySelector(s)};
+function toast(t){var x=$('#ttoast');x.textContent=t;x.style.display='block';setTimeout(function(){x.style.display='none'},2200)}
+function wait(sel,cb,n){var e=document.querySelector(sel);if(e)return cb(e);if((n||0)>40)return end();setTimeout(function(){wait(sel,cb,(n||0)+1)},100)}
+function place(){if(!el)return;var r=el.getBoundingClientRect(),h=$('#thole');h.style.left=(r.left-6)+'px';h.style.top=(r.top-6)+'px';h.style.width=(r.width+12)+'px';h.style.height=(r.height+12)+'px';var p=$('#tpop');if(r.top>innerHeight/2){p.style.top='46px';p.style.bottom='auto'}else{p.style.bottom='14px';p.style.top='auto'}}
+function show(){var s=ST[i];wait(s.s,function(e){el=e;el.scrollIntoView({block:'center'});setTimeout(place,300);$('#tov').style.display='block';var p=$('#tpop');p.style.display='block';
+ p.innerHTML='<h4>'+s.t+'</h4><p>'+s.d+'</p>'+(s.k=='tap'?'<p class="h">לחצו על האלמנט המסומן כדי להמשיך</p>':'')+'<div class="n"><span>שלב '+(i+1)+' מתוך '+ST.length+'</span><span>'+(s.k=='tap'?'':'<button class="pri" id="tnx">הבא</button>')+'<button id="tsk">סיום</button></span></div>';
+ if($('#tnx'))$('#tnx').onclick=next;$('#tsk').onclick=end})}
+document.addEventListener('click',function(e){if(!ST[i]||$('#tov').style.display=='none')return;if(e.target.closest('#tpop'))return;var s=ST[i];if(el&&el.contains(e.target)){if(s.k=='tap'){if(s.toast)toast(s.toast);setTimeout(next,450)}return}e.preventDefault();e.stopPropagation()},true);
+function next(){i++;if(i>=ST.length)return end(true);show()}
+function end(d){$('#tov').style.display='none';$('#tpop').style.display='none';ST=[];if(d===true)toast('סיימתם את ההדרכה. אפשר להמשיך להתנסות.')}
+addEventListener('resize',place);setTimeout(show,700);
+})();</script></body></html>
