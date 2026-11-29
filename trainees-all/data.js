@@ -667,7 +667,12 @@ const TRAINEES = [
   "mg": "יעדים",
   "cmd": "מיקה",
   "profile": "64",
-  "labels": []
+  "labels": [
+   {
+    "t": "שם משפחה לא ודאי: לאישור",
+    "c": "chk"
+   }
+  ]
  },
  {
   "first": "עטרה",
@@ -800,6 +805,10 @@ const TRAINEES = [
    {
     "t": "א חדר",
     "c": "gray"
+   },
+   {
+    "t": "עיר קטועה במקור: לאישור",
+    "c": "chk"
    }
   ]
  },
@@ -956,8 +965,8 @@ const TRAINEES = [
     "c": "amber"
    },
    {
-    "t": "זיצ״מ-56",
-    "c": "green"
+    "t": "מילה לא ברורה במקור · 56",
+    "c": "chk"
    }
   ]
  },
@@ -984,8 +993,8 @@ const TRAINEES = [
     "c": "amber"
    },
    {
-    "t": "שיבוץ להחלטתנו",
-    "c": "green"
+    "t": "טקסט קטוע במקור: \"שיבוץ להחלטת…\"",
+    "c": "chk"
    }
   ]
  },
@@ -1024,8 +1033,8 @@ const TRAINEES = [
     "c": "amber"
    },
    {
-    "t": "זיצ״מ-53",
-    "c": "green"
+    "t": "מילה לא ברורה במקור · 53",
+    "c": "chk"
    }
   ]
  },
@@ -1056,8 +1065,8 @@ const TRAINEES = [
     "c": "amber"
    },
    {
-    "t": "זיצ״מ-42",
-    "c": "green"
+    "t": "מילה לא ברורה במקור · 42",
+    "c": "chk"
    }
   ]
  },
@@ -1252,7 +1261,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "עידן בנימין",
@@ -1267,7 +1277,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "ירון",
@@ -1282,7 +1293,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "אליה",
@@ -1297,7 +1309,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "רומי",
@@ -1312,7 +1325,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "דניאל",
@@ -1327,7 +1341,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "איתי",
@@ -1342,7 +1357,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "אדוה אהובה",
@@ -1357,7 +1373,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "יניר",
@@ -1372,7 +1389,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  },
  {
   "first": "אלעד",
@@ -1387,7 +1405,8 @@ const TRAINEES = [
   "mg": "דאטה",
   "cmd": "",
   "profile": "45",
-  "labels": []
+  "labels": [],
+  "rank": "טוראי"
  }
 ];
 const TEAMS = [
