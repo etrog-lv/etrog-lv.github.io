@@ -23,12 +23,12 @@
   }
   .wrap { max-width:1180px; margin:0 auto; }
   .card {
-    background: rgba(255,255,255,.62);
+    background: rgba(255,255,255,.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255,255,255,.85);
+    border: 1.5px solid rgba(99,102,160,.38);
     border-radius: 26px;
-    box-shadow: 0 10px 34px rgba(100,116,180,.13);
+    box-shadow: 0 12px 30px rgba(70,80,150,.22), 0 2px 6px rgba(70,80,150,.12);
     padding: 20px 18px;
     margin-bottom: 16px;
   }
@@ -56,6 +56,15 @@
           border-radius:18px; padding:12px 14px; text-align:center; }
   .stat b { display:block; font-size:24px; font-weight:800; }
   .stat span { font-size:12.5px; color:#64748b; font-weight:600; }
+  .sgroup + .sgroup { margin-top:16px; padding-top:14px; border-top:2px dashed rgba(99,102,160,.3); }
+  .sg-title { font-size:13px; font-weight:700; color:#475569; margin-bottom:8px; }
+  .trk { flex:1 1 100%; display:flex; align-items:center; justify-content:space-between; gap:10px; border-radius:16px; padding:12px 16px; border:1.5px solid; border-right-width:8px; }
+  .trk .tn { font-size:17px; font-weight:800; }
+  .trk .tc { font-size:24px; font-weight:800; }
+  .trk .tc small { font-size:12px; font-weight:600; margin-inline-start:4px; opacity:.85; }
+  .trk.t-tama { background:#ede9fe; border-color:#7c3aed; color:#4c1d95; }
+  .trk.t-yeadim { background:#dbeafe; border-color:#2563eb; color:#1e3a8a; }
+  .trk.t-data { background:#d1fae5; border-color:#059669; color:#064e3b; }
   .s1 b{color:#be185d}.s2 b{color:#0369a1}.s3 b{color:#6d28d9}.s4 b{color:#0f766e}.s5 b{color:#c2410c}
 
   /* controls */
@@ -209,10 +218,14 @@
 
   // stats
   const z = TRAINEES.filter(t=>t.gender==='ז').length, n = TRAINEES.filter(t=>t.gender==='נ').length, u = TRAINEES.length - z - n;
+  const trk = {'תמ״א':'t-tama','יעדים':'t-yeadim','דאטה':'t-data'};
   document.getElementById('stats').innerHTML =
+    `<div class="sgroup"><div class="sg-title">כללי</div><div class="stats">`+
     `<div class="stat s1"><b>${TRAINEES.length}</b><span>חניכים</span></div>`+
     `<div class="stat s2"><b>${z}</b><span>זכר</span></div>`+
-    `<div class="stat s3"><b>${n}</b><span>נקבה</span></div>`+(u?`<div class="stat s5"><b>${u}</b><span>מין לא צוין (דאטה)</span></div>`:'')+['תמ״א','יעדים','דאטה'].map((m,k)=>`<div class="stat s${k+2}"><b>${TRAINEES.filter(t=>t.mg===m).length}</b><span>${m}</span></div>`).join('');
+    `<div class="stat s3"><b>${n}</b><span>נקבה</span></div>`+(u?`<div class="stat s5"><b>${u}</b><span>מין לא צוין (דאטה)</span></div>`:'')+
+    `</div></div><div class="sgroup"><div class="sg-title">לפי מגמה</div><div class="stats">`+
+    ['תמ״א','יעדים','דאטה'].map(m=>`<div class="trk ${trk[m]}"><span class="tn">${m}</span><span class="tc">${TRAINEES.filter(t=>t.mg===m).length}<small>חניכים</small></span></div>`).join('')+`</div></div>`;
 
   const teamOf = {};
   TEAMS.forEach(T=>{ if(T.cmd.indexOf('דאטה')===0) return; T.members.forEach(n=>teamOf[n]=T.cmd); });
