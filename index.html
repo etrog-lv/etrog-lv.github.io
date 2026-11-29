@@ -38,6 +38,11 @@ body { font-family: 'Heebo', system-ui, sans-serif; background: linear-gradient(
 .win img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: top center; display: block; }
 .tname { flex: 0 0 auto; text-align: center; font-weight: 800; font-size: 14.5px; padding: 9px 6px 11px; line-height: 1.15; }
 [hidden] { display: none !important; }
+@keyframes hin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hout{to{opacity:0;transform:scale(.97) translateY(-4px)}}
+.wrap{animation:hin .3s ease-out both}
+body.leaving .wrap{animation:hout .2s ease-in both}
+@media (prefers-reduced-motion:reduce){.wrap,body.leaving .wrap{animation:none!important}}
 </style>
 </head>
 <body>
@@ -78,6 +83,11 @@ body { font-family: 'Heebo', system-ui, sans-serif; background: linear-gradient(
 .win img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: top center; display: block; }
 .tname { flex: 0 0 auto; text-align: center; font-weight: 800; font-size: 14.5px; padding: 9px 6px 11px; line-height: 1.15; }
 [hidden] { display: none !important; }
+@keyframes hin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hout{to{opacity:0;transform:scale(.97) translateY(-4px)}}
+.wrap{animation:hin .3s ease-out both}
+body.leaving .wrap{animation:hout .2s ease-in both}
+@media (prefers-reduced-motion:reduce){.wrap,body.leaving .wrap{animation:none!important}}
 </style>
 </head>
 <body>
@@ -130,6 +140,29 @@ body { font-family: 'Heebo', system-ui, sans-serif; background: linear-gradient(
     try { initial = localStorage.getItem('homeView'); } catch (e) {}
   }
   setView(initial === 'grid' ? 'grid' : 'list');
+})();
+</script>
+<script>
+(function(){
+  var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  var wrap=document.querySelector('.wrap');
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self')return;
+    if(mq&&mq.matches)return;
+    var u;try{u=new URL(a.href,location.href)}catch(x){return}
+    if(u.origin===location.origin&&u.pathname===location.pathname)return;
+    if(u.protocol!=='http:'&&u.protocol!=='https:')return;
+    e.preventDefault();
+    document.body.classList.add('leaving');
+    setTimeout(function(){location.href=a.href},190);
+  });
+  window.addEventListener('pageshow',function(e){
+    if(!e.persisted)return;
+    document.body.classList.remove('leaving');
+    if(wrap){wrap.style.animation='none';void wrap.offsetWidth;wrap.style.animation='';}
+  });
 })();
 </script>
 </body>
