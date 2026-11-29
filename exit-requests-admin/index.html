@@ -129,7 +129,7 @@ function depDate(r){
  const wk=w.length?w[0].k:null,tk=tx.length?tx[0].k:null,sk=r.startEp?jd(r.startEp):null;
  let key=null,src=null;const fl=[];
  if(sk){key=sk;src='שעון'}else if(wk){key=wk;src='כותרת'}else if(tk){key=tk;src='נוסח'}
- else{const all=[...new Set(dates(r.text).filter(x=>!x.ret).map(x=>x.k))];if(all.length===1){key=all[0];src='נוסח';fl.push('נלקח מהנוסח')}else if(all.length>1)fl.push('כמה תאריכים');else fl.push('אין תאריך')}
+ else{const all=[...new Set(dates(r.text).filter(x=>!x.ret).map(x=>x.k))];if(all.length===1){key=all[0];src='נוסח';const dd0=dates(r.text).filter(x=>!x.ret&&x.k===key)[0];const pre0=dd0?String(r.text).slice(Math.max(0,dd0.i-22),dd0.i):'';if(!/(יציאה|יוצא|יוצאת|לצאת|אצא|ביום)\s*(?:ה)?\s*[:\-–]?\s*$/.test(pre0))fl.push('נלקח מהנוסח')}else if(all.length>1)fl.push('כמה תאריכים');else fl.push('אין תאריך')}
  if(key){
   const cs=[sk,wk,...tx.map(x=>x.k)].filter(Boolean);if(cs.some(k=>k!==key))fl.push('סתירה');
   const used=src==='כותרת'?w[0]:src==='נוסח'?(tx[0]||null):(w.find(x=>x.k===key)||tx.find(x=>x.k===key)||null);
