@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>מצב הדרכה (תצוגה מקדימה)</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Heebo,system-ui,sans-serif;background:linear-gradient(135deg,#f5f7fa,#e8ecf3);color:#1e293b;min-height:100vh}
+.wrap{max-width:420px;margin:0 auto;padding:18px 16px 120px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.top h1{font-size:18px;margin:0;font-weight:800}.top p{margin:0;font-size:12px;color:#64748b}
+.badge{background:#fff7ed;color:#9a3412;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;margin-bottom:12px}
+.menu a,.menu button{display:block;width:100%;margin:10px 0;border:0;border-radius:12px;padding:13px;font:700 16px Heebo;color:#fff;cursor:pointer}
+.app{background:#fff;border-radius:16px;padding:12px;box-shadow:0 4px 14px rgba(20,30,60,.08)}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.bar input{flex:1;border:1px solid #d9dfeb;border-radius:10px;padding:9px;font:15px Heebo;min-width:0}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:#6d28d9;color:#fff;font-size:20px;cursor:pointer}.ib.bell{background:#eef1f6;color:#475569}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;border:0;border-radius:10px;padding:9px;background:#eef1f6;font:700 14px Heebo;cursor:pointer}.tabs .on{background:#6d28d9;color:#fff}
+.req{border:1px solid #e5e9f2;border-radius:12px;padding:10px;margin:8px 0;font-size:14px}.req b{display:block}.req small{color:#64748b}
+.acts{display:flex;gap:8px;margin-top:8px}.acts button{flex:1;border:0;border-radius:9px;padding:9px;font:700 14px Heebo;cursor:pointer;color:#fff}.ok{background:#15803d}.no{background:#b91c1c}
+.row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eef1f6;padding:9px 2px;font-size:15px}
+.row .chips button{border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 11px;font:700 14px Heebo;margin-right:4px;cursor:pointer}.row .chips .on{background:#be123c;border-color:#be123c;color:#fff}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid #d9dfeb;font:15px Heebo;margin-bottom:8px}
+.save{width:100%;border:0;border-radius:10px;padding:12px;background:#2563eb;color:#fff;font:700 15px Heebo;margin-top:10px;cursor:pointer}
+/* tour */
+#ov{position:fixed;inset:0;z-index:50;display:none}
+#hole{position:absolute;border-radius:12px;box-shadow:0 0 0 9999px rgba(15,23,42,.62);outline:3px solid #fbbf24;transition:all .25s}
+#pop{position:fixed;z-index:60;left:12px;right:12px;max-width:396px;margin:0 auto;background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none}
+#pop h4{margin:0 0 4px;font-size:16px}#pop p{margin:0 0 10px;font-size:14.5px;line-height:1.5}
+#pop .n{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b}
+#pop button{border:0;border-radius:9px;padding:8px 14px;font:700 14px Heebo;cursor:pointer;background:#e2e8f0}#pop .pri{background:#0e7490;color:#fff}
+.hint{font-size:12.5px;color:#0e7490;font-weight:700;margin:0 0 8px}
+#toast{position:fixed;top:14px;left:12px;right:12px;max-width:396px;margin:0 auto;background:#0f766e;color:#fff;border-radius:12px;padding:11px;font-weight:700;font-size:14px;z-index:70;display:none;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>מצב הדרכה</h1><p>תצוגה מקדימה, נתוני דוגמה בלבד</p></div></div>
+<div class="badge">אימון בטוח: שום דבר לא נשלח, לא מאושר ולא נשמר באתרים האמיתיים.</div>
+<div id="menu" class="menu"><button style="background:#6d28d9" onclick="start('exit')">בקשות יציאה: לאשר בקשה</button><button style="background:#be123c" onclick="start('att')">בריאות ונוכחות: לסמן חריג</button><a href="/guide/" style="background:#0e7490;text-align:center;text-decoration:none">חזרה למדריך</a></div>
+<div id="app" class="app" style="display:none"></div>
+</div>
+<div id="ov"><div id="hole"></div></div><div id="pop"></div><div id="toast"></div>
+<script>
+var S={exit:{title:'בקשות יציאה',html:`<div class="bar"><input id="q" placeholder="חיפוש לפי שם או תאריך"><button class="ib bell" id="bell">&#128276;</button><button class="ib" id="plus">+</button></div>
+<div class="tabs"><button class="on" id="t1">ממתינות</button><button id="t2">היסטוריה</button></div>
+<div class="req"><b>חניך לדוגמה א׳</b><small>צוות לדוגמה · יציאה 14:00, חזרה 20:00</small><div>בקשה לדוגמה: תור לרופא</div><div class="acts"><button class="ok" id="ok">אישור</button><button class="no" id="no">דחייה</button></div></div>`,
+steps:[['#q','חיפוש','מחפשים בקשה לפי שם או תאריך. נסו להקליד משהו.','input'],['#t1','ממתינות','כאן יושבות בקשות שמחכות להחלטה. בקשות ישנות נמצאות בהיסטוריה.','next'],['#ok','אישור','לוחצים אישור כדי לאשר. אישור עם שעות מלאות מסמן את החניך נעדר בנוכחות לשעות האלה. נסו ללחוץ.','tap','באימון לא נשלח אישור אמיתי ולא מסומנת היעדרות.'],['#plus','הוספה ידנית','בפלוס מוסיפים בקשה בשם חניך. חובה לתת גם שעת יציאה וגם שעת חזרה.','next'],['#bell','התראות','בפעמון רואים בקשות קרובות שדורשות טיפול.','next']]},
+att:{title:'בריאות ונוכחות',html:`<select id="who"><option>מפקד לדוגמה</option></select><div style="font-size:13px;color:#64748b;margin-bottom:6px">ברירת מחדל: כולם נוכחים. מסמנים רק חריגים.</div>
+<div class="row"><span>חניך לדוגמה א׳</span><span class="chips"><button id="g">ג׳</button><button id="b">ב׳</button></span></div><div class="row"><span>חניך לדוגמה ב׳</span><span class="chips"><button>ג׳</button><button>ב׳</button></span></div><div class="row"><span>חניך לדוגמה ג׳</span><span class="chips"><button>ג׳</button><button>ב׳</button></span></div><button class="save" id="sv">שמירה</button>`,
+steps:[['#who','בחירת מפקד','נכנסים בשם שלכם ובסיסמה האישית. כל מפקד רואה רק את הצוות שלו.','next'],['#g','ג׳','חניך בימי ג׳? מסמנים רק אותו. כל השאר נשארים נוכחים. נסו ללחוץ.','tap'],['#b','ב׳','ב׳ אומר שהחניך בחדר ולא במסגרת. סמנו גם כאן.','tap'],['#sv','שמירה','שומרים בסוף. זו נקודת פתיחה לרישום, לא מנייה בפועל.','tap','באימון שום דבר לא נשמר.']]}};
+var cur,i,el;var $=function(s){return document.querySelector(s)};
+function start(k){cur=S[k];$('#menu').style.display='none';var a=$('#app');a.style.display='block';a.innerHTML=cur.html;i=0;show()}
+function toast(t){var x=$('#toast');x.textContent=t;x.style.display='block';setTimeout(function(){x.style.display='none'},2200)}
+function show(){var s=cur.steps[i];el=$(s[0]);el.scrollIntoView({block:'center'});setTimeout(place,250);
+var p=$('#pop');$('#ov').style.display='block';p.style.display='block';
+p.innerHTML='<h4>'+s[1]+'</h4><p>'+s[2]+'</p>'+(s[3]=='tap'?'<p class="hint">לחצו על הכפתור המסומן כדי להמשיך</p>':'')+'<div class="n"><span>שלב '+(i+1)+' מתוך '+cur.steps.length+'</span><span>'+(s[3]=='tap'?'':'<button class="pri" id="nx">הבא</button> ')+'<button id="sk">סיום</button></span></div>';
+if($('#nx'))$('#nx').onclick=next;$('#sk').onclick=end;
+if(s[3]=='tap'){el.addEventListener('click',onTap,{once:true});$('#ov').style.pointerEvents='none';$('#hole').style.pointerEvents='none'}else $('#ov').style.pointerEvents='auto'}
+function place(){var r=el.getBoundingClientRect(),h=$('#hole');h.style.left=(r.left-6)+'px';h.style.top=(r.top-6)+'px';h.style.width=(r.width+12)+'px';h.style.height=(r.height+12)+'px';var p=$('#pop');if(r.top>innerHeight/2){p.style.top='14px';p.style.bottom='auto'}else{p.style.bottom='14px';p.style.top='auto'}}
+function onTap(e){var s=cur.steps[i];if(s[4])toast(s[4]);else toast('מעולה');if(el.classList.contains('ok')||el.id=='sv'){e.preventDefault()}el.classList.add('on');next()}
+function next(){i++;if(i>=cur.steps.length)return end(true);show()}
+function end(done){$('#ov').style.display='none';$('#pop').style.display='none';$('#app').style.display='none';$('#menu').style.display='block';if(done===true)toast('סיימתם את ההדרכה')}
+addEventListener('resize',function(){if(el&&$('#ov').style.display=='block')place()});
+</script></body></html>
