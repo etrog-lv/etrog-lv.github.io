@@ -197,7 +197,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-o
     const mine=ROWS.filter(r=>r.people.includes(ME));
     const done=mine.filter(r=>r.date<iso).length,tot=mine.length,left=tot-done;
     const nx=mine.find(r=>r.date>=iso);
-    let h=`<div class="big"><b>${left}</b><span>תורנויות שנותרו מתוך ${tot} בלוח</span></div><div class="prog" aria-label="תאריכים שחלפו בלוח"><i style="width:${tot?done/tot*100:0}%"></i></div><div class="small" style="margin:-6px 0 12px">${done===0?'עדיין לא חלף אף תאריך בלוח':done===1?'תאריך אחד כבר חלף בלוח':done+' תאריכים כבר חלפו בלוח'}</div>`;
+    let h=`<div class="big"><b>${left}</b><span>${left===1?'תורנות שנותרה':'תורנויות שנותרו'} מתוך ${tot} בלוח</span></div><div class="prog" aria-label="תאריכים שחלפו בלוח"><i style="width:${tot?done/tot*100:0}%"></i></div><div class="small" style="margin:-6px 0 12px">${done===0?'עדיין לא חלף אף תאריך בלוח':done===1?'תאריך אחד כבר חלף בלוח':done+' תאריכים כבר חלפו בלוח'}</div>`;
     if(nx){const f=fmt(nx.date),n=diff(nx.date,iso),others=nx.people.filter(x=>x!==ME);
       h+=`<div class="nx"><div class="l">${n===0?'התורנות שלך היום':'התורנות הבאה שלך'}</div><div class="v">${f.w}, ${f.d}${n>0?' · '+(n===1?'מחר':'בעוד '+n+' ימים'):''}</div>${others.length?`<div class="l" style="margin-bottom:6px">עם</div><div class="ppl">${others.map(pp).join('')}</div>`:''}</div>`}
     else h+=`<div class="nx"><div class="v" style="margin:0">אין לך עוד תורנויות בתקופה הזו</div></div>`;
