@@ -23,6 +23,7 @@ body { font-family: 'Heebo', system-ui, sans-serif; background: linear-gradient(
 .toggle { display: inline-flex; background: rgba(255,255,255,.55); border: 1px solid rgba(100,116,180,.14); border-radius: 11px; padding: 3px; gap: 2px; flex: 0 0 auto; }
 .toggle .opt { display: flex; align-items: center; justify-content: center; width: 40px; height: 32px; border-radius: 8px; color: #8a93a8; background: none; border: none; cursor: pointer; padding: 0; }
 .toggle .opt.active { background: #fff; color: #7c3aed; box-shadow: 0 2px 8px rgba(0,0,0,.10); }
+.toggle .opt2 { display: flex; align-items: center; justify-content: center; width: 40px; height: 32px; border-radius: 8px; color: #8a93a8; text-decoration: none; }
 .toggle svg { width: 18px; height: 18px; }
 /* list view */
 #list a { display: block; margin: 10px 0; background: #7c3aed; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-align: center; font-size: 16px; box-shadow: 0 4px 14px rgba(20,30,60,.08); }
@@ -34,7 +35,6 @@ body { font-family: 'Heebo', system-ui, sans-serif; background: linear-gradient(
 .bar i { width: 5px; height: 5px; border-radius: 50%; background: #d5dbe6; }
 .win img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: top center; display: block; }
 .tname { flex: 0 0 auto; text-align: center; font-weight: 800; font-size: 14.5px; padding: 9px 6px 11px; line-height: 1.15; }
-a.opt { text-decoration: none; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -83,8 +83,8 @@ body { font-family: 'Heebo', system-ui, sans-serif; background: linear-gradient(
   <div class="head">
     <a class="badge" href="/" aria-label="דף הבית של הקורס"><img src="/logo.png?v=8" alt="סמל קורס אתרוג ל״ו"></a>
     <div class="ttl"><h1>אתרי הקורס</h1><p>קורס אתרוג ל״ו</p></div>
-    <div class="toggle" role="group" aria-label="מדריך"><a class="opt" href="/guide/" aria-label="מדריך למפקד חדש" title="מדריך למפקד חדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7M9 12h5"/></svg></a></div>
     <div class="toggle" role="group" aria-label="בחירת תצוגה">
+      <a class="opt2" href="/guide/" aria-label="מדריך למפקד חדש" title="מדריך למפקד חדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7M9 12h5"/></svg></a>
       <button class="opt" data-view="list" aria-label="תצוגת רשימה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
       <button class="opt" data-view="grid" aria-label="תצוגת ריבועים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
     </div>
