@@ -84,32 +84,63 @@ function pushUI(){const s=pushSupport();const b=$('#pb');if(s==='none'){b.classL
  b.onclick=async()=>{if(s==='ios-home'){msg('לקבלת התראות באייפון: שיתוף ← ״הוסף למסך הבית״, ואז פתיחה מהאייקון ואישור התראות.');return}
   try{const sub=await enablePush('sw.js');await api('/api/push/sub-staff',{method:'POST',body:{sub}},TOK);b.classList.add('on');b.disabled=true;msg('התראות הופעלו במכשיר הזה ✓')}catch(e){msg(e.message)}}}
 const HM={'ינואר':1,'פברואר':2,'מרץ':3,'מרס':3,'אפריל':4,'מאי':5,'יוני':6,'יולי':7,'אוגוסט':8,'ספטמבר':9,'אוקטובר':10,'נובמבר':11,'נומבר':11,'דצמבר':12};
+let CTX={};
 const pad=n=>String(n).padStart(2,'0');
 const jd=ep=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(ep)).reduce((o,x)=>(o[x.type]=x.value,o),{});return p.year+'-'+pad(p.month)+'-'+pad(p.day)};
-function mkd(d,m,y,sw){d=+d;m=+m;let fl=null;if(m>12&&d<=12){const t=d;d=m;m=t;fl='פורמט';}if(m<1||m>12||d<1||d>31)return null;y=y?(+y<100?2000+ +y:+y):(m<=3?2027:2026);return{k:y+'-'+pad(m)+'-'+pad(d),fl,y}}
+function mkd(d,m,y,sw){d=+d;m=+m;let fl=null;if(m>12&&d<=12){const t=d;d=m;m=t;fl='פורמט';}if(m<1||m>12||d<1||d>31)return null;let ey=!!y;if(y)y=(+y<100?2000+ +y:+y);else{const cy=CTX.cy||2026;y=cy;const c=Date.UTC(cy,m-1,d),cc=CTX.c||c;if(c<cc-180*864e5)y=cy+1;}return{k:y+'-'+pad(m)+'-'+pad(d),fl,y,ey}}
 function dates(s){s=String(s||'');const out=[];let m;
  const rr=/(?<![\d.\/])(\d{1,2})\s?[\/\-]\s?(\d{1,2})[.\/](\d{1,2})(?![\d:.\/])/g;
  while((m=rr.exec(s))){if(+m[1]<+m[2]&&+m[3]<=12&&+m[2]<=31&&!(s[m.index-1]===':')){const dd=mkd(m[1],m[3],null);if(dd){out.push({k:dd.k,fl:null,i:m.index,ret:/חזרה/.test(s.slice(Math.max(0,m.index-14),m.index)),rng:1});}}}
- const re=/(?<![\d.\/])(\d{1,2})\s?[.\/\-]\s?(\d{1,2})(?:[.\/](\d{4}|\d{2}))?(?![\d:])/g;
- while((m=re.exec(s))){if(s[m.index-1]===':'&&/\d/.test(s[m.index-2]||''))continue;if(out.some(o=>o.rng&&m.index>=o.i&&m.index<o.i+9))continue;const pre=s.slice(Math.max(0,m.index-14),m.index);const post=s.slice(m.index+m[0].length,m.index+m[0].length+3);
+ const re=/(?<![\d.\/])(\d{1,2})\s?[.\/]\s?(\d{1,2})(?:[.\/](\d{4}|\d{2}))?(?![\d:])/g;
+ while((m=re.exec(s))){if(s[m.index-1]===':'&&/\d/.test(s[m.index-2]||''))continue;if(out.some(o=>o.rng&&m.index>=o.i&&m.index<o.i+9))continue;const pre=s.slice(Math.max(0,m.index-26),m.index);const post=s.slice(m.index+m[0].length,m.index+m[0].length+3);
   if(/^[:.]\d/.test(post)) continue;
   const dd=mkd(m[1],m[2],m[3]);if(!dd)continue;
   // range 25-26/12 or 1-2.11: "-" between two numbers where second is the date: first number is a day
-  const ret=/חזרה|חזרתי|עד\s*(?:ל)?$/.test(pre.slice(-9))||/חזרה/.test(pre);
+  const ret=/חזר|חזיר|למחרת|עד\s/.test(pre)||/\d\s*[-–]\s*$/.test(pre);
   out.push({k:dd.k,fl:dd.fl,i:m.index,ret});}
  const rh=/(\d{1,2})\s*(?:ב|ל|ה)?(ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|נומבר|דצמבר)/g;
- while((m=rh.exec(s))){const dd=mkd(m[1],HM[m[2]],null);if(dd)out.push({k:dd.k,fl:null,i:m.index,ret:/חזרה/.test(s.slice(Math.max(0,m.index-14),m.index))})}
+ while((m=rh.exec(s))){const dd=mkd(m[1],HM[m[2]],null);if(dd)out.push({k:dd.k,fl:null,i:m.index,ret:(p=>/חזר|חזיר|למחרת|עד\s/.test(p)||/\d\s*[-–]\s*$/.test(p)||/(?:בדצמבר|בינואר|לדצמבר)\s*(?:שעה\s*[\d.:]+\s*)?[-–]\s*$/.test(p))(s.slice(Math.max(0,m.index-26),m.index))})}
  return out.sort((a,b)=>a.i-b.i)}
-function labelled(t){const o=[];String(t||'').split('\n').forEach(l=>{if(/תאריך/.test(l)&&!/תאריך\s*חזרה|חזרה/.test(l.split(/[:\-]/)[0])){dates(l.replace(/^[^:]*:/,'')).forEach(x=>o.push(x))}});return o}
+
+const UNIT=/^\s*(שעות|שעה|דקות|ק"מ|קמ|%|ש"ח|₪)/;
+function xdates(s){return dates(s).filter(x=>x.sepok!==false)}
+function labelled(t){const o=[];String(t||'').split('\n').forEach(l=>{if(/(^|[*\s])תאריך(?:\s+(?:ושעות|יציאה|היציאה|האירוע))?\s*\*?\s*[:\-–·]/.test(l)&&!/נוסח בקשת/.test(l)&&!/תאריך\s*חזרה|חזרה/.test(l.split(/[:\-]/)[0])){dates(l.replace(/^[^\d:]*:/,'')).filter(x=>!x.ret).forEach(x=>o.push(x))}});return o}
+function extras(text,key){const out=new Set();const s=String(text||'');
+ const re=/(?<![\d.\/])(\d{1,2})\s?[.\/]\s?(\d{1,2})(?:[.\/](\d{4}|\d{2}))?(?![\d:])/g;let m;
+ while((m=re.exec(s))){if(s[m.index-1]===':'&&/\d/.test(s[m.index-2]||''))continue;if(UNIT.test(s.slice(m.index+m[0].length,m.index+m[0].length+8)))continue;
+  const dd=mkd(m[1],m[2],m[3]);if(!dd||dd.k===key)continue;const pre=s.slice(Math.max(0,m.index-26),m.index);if(/\d\s*[-–]\s*$/.test(pre))continue;
+  if(/חזר|חזיר|למחרת|עד\s|עד$/.test(pre))continue;out.add(dd.k)}
+ const rr=/(?<![\d.\/])(\d{1,2})\s?[\/\-]\s?(\d{1,2})[.\/](\d{1,2})(?![\d:.\/])/g;
+ while((m=rr.exec(s))){if(+m[1]<+m[2]&&+m[3]<=12&&+m[2]<=31){const st=mkd(m[1],m[3],null),dd=mkd(m[2],m[3],null);if(st&&st.k===key)continue;if(dd&&dd.k!==key){const pre=s.slice(Math.max(0,m.index-26),m.index);if(!/חזר|חזיר|למחרת|עד\s/.test(pre))out.add(dd.k)}}}
+ return [...out]}
+
+const WN={'ראשון':0,'שני':1,'שלישי':2,'רביעי':3,'חמישי':4,'שישי':5,'שבת':6};
+function wdCheck(s,key){const bad=[];const re=/(?<![\d.\/])(\d{1,2})\s?[.\/]\s?(\d{1,2})(?:[.\/](\d{4}|\d{2}))?(?![\d:])/g;let m;
+ const exp=new Date(key+'T12:00:00Z').getUTCDay();
+ while((m=re.exec(s))){const dd=mkd(m[1],m[2],m[3]);if(!dd||dd.k!==key)continue;
+  const pre=s.slice(Math.max(0,m.index-14),m.index),post=s.slice(m.index+m[0].length,m.index+m[0].length+14);
+  const a=/יום\s*(?:ה)?(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)\s*(?:ה|ב)?[\s,\-–]*$/.exec(pre);
+  const b=/^[\s,\-–()]*(?:יום\s*)?(?:ה)?(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?![א-ת])/.exec(post);
+  [a,b].forEach(x=>{if(x&&WN[x[1]]!==exp)bad.push(x[1])})}
+ return bad}
 function depDate(r){
+ const cr=r.created||Date.now();const cd=new Date(cr+2*36e5);CTX={cy:cd.getUTCFullYear(),c:Date.UTC(cd.getUTCFullYear(),cd.getUTCMonth(),cd.getUTCDate())};
  const w=dates(r.when).filter(x=>!x.ret),tx=labelled(r.text);
- const wk=[...new Set(w.map(x=>x.k))],tk=[...new Set(tx.map(x=>x.k))];
- let key=null,flag=null,src=null;
- if(r.startEp){key=jd(r.startEp);src='שעון';if(wk.length&&wk[0]!==key)flag='סתירה'}
- else if(wk.length){key=wk[0];src='כותרת';if(w[0].fl)flag='פורמט';else if(tk.length&&tk[0]!==key)flag='סתירה'}
- else if(tk.length){key=tk[0];src='נוסח';if(tx[0].fl)flag='פורמט'}
- else{const all=[...new Set(dates(r.text).filter(x=>!x.ret).map(x=>x.k))];if(all.length===1){key=all[0];src='נוסח';flag='נלקח מהנוסח'}else if(all.length>1){flag='כמה תאריכים'}else flag='אין תאריך'}
- return{key,flag,src}}
+ const wk=w.length?w[0].k:null,tk=tx.length?tx[0].k:null,sk=r.startEp?jd(r.startEp):null;
+ let key=null,src=null;const fl=[];
+ if(sk){key=sk;src='שעון'}else if(wk){key=wk;src='כותרת'}else if(tk){key=tk;src='נוסח'}
+ else{const all=[...new Set(dates(r.text).filter(x=>!x.ret).map(x=>x.k))];if(all.length===1){key=all[0];src='נוסח';fl.push('נלקח מהנוסח')}else if(all.length>1)fl.push('כמה תאריכים');else fl.push('אין תאריך')}
+ if(key){
+  const cs=[sk,wk,...tx.map(x=>x.k)].filter(Boolean);if(cs.some(k=>k!==key))fl.push('סתירה');
+  const used=src==='כותרת'?w[0]:src==='נוסח'?(tx[0]||null):(w.find(x=>x.k===key)||tx.find(x=>x.k===key)||null);
+  if(used&&used.fl)fl.push('פורמט');
+  const ex=extras(r.text,key);if(ex.length&&!fl.includes('כמה תאריכים'))fl.push('תאריכים נוספים בנוסח');
+  const wb=wdCheck((r.when||'')+'\n'+(r.text||''),key);if(wb.length)fl.push('יום בשבוע לא תואם');
+  const c=CTX.c,t=Date.UTC(+key.slice(0,4),+key.slice(5,7)-1,+key.slice(8,10));
+  if(t<c-3*864e5)fl.push('לפני ההגשה');else if(t>c+150*864e5)fl.push('רחוק מההגשה');
+ }
+ const flag=[...new Set(fl)].join(' · ')||null;
+ return{key,flag,src,prov:!!flag}}
 
 const _dc=new WeakMap();const DD=r=>{let d=_dc.get(r);if(!d){d=depDate(r);_dc.set(r,d)}return d};
 const WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -125,7 +156,7 @@ function match(r,q){const dk=DD(r).key;const h=nd([r.name,r.when,r.text,r.team,d
 function draw(){const q=nd($('#q').value.trim());const dq=$('#dq').value;const wide=!!(q||dq);let L=(wide?REQ.filter(r=>(!q||match(r,q))&&(!dq||DD(r).key===dq)):REQ.filter(r=>TAB==='hist'?r.hist:r.hist?false:TAB==='pend'?r.status==='pending':r.status!=='pending'));
  const ks=r=>DD(r).key||'9999';
  L=L.sort(BYD?(a,b)=>ks(a)<ks(b)?-1:ks(a)>ks(b)?1:((a.startEp||9e15)-(b.startEp||9e15)||(a.created||0)-(b.created||0)):(a,b)=>wide?(b.created||0)-(a.created||0):TAB==='pend'?(b.urgent-a.urgent||a.startEp-b.startEp):b.decidedAt-a.decidedAt);
- $('#cnt').textContent=wide?(L.length?(L.length===1?'נמצאה בקשה אחת':'נמצאו '+L.length+' בקשות')+', בכל הלשוניות'+(dq?' · יציאה ב'+kfmt(dq):''):''):'';
+ const pv=dq?L.filter(r=>DD(r).flag).length:0;$('#cnt').textContent=wide?(L.length?(L.length===1?'נמצאה בקשה אחת':'נמצאו '+L.length+' בקשות')+', בכל הלשוניות'+(dq?' · יציאה ב'+kfmt(dq)+(pv?' · מהן '+pv+' עם תאריך לא וודאי (לבדיקה)':''):''):''):'';
  $('#bd').classList.toggle('on',BYD);
  const P=REQ.filter(r=>!r.hist&&r.status==='pending'),D=REQ.filter(r=>!r.hist&&r.status!=='pending');$('#c1').textContent=P.length;$('#c1').classList.toggle('has',P.some(r=>r.urgent));$('#c2').textContent=D.length;
  let _lastk='~';const GH=r=>{if(!BYD)return'';const k=DD(r).key||'';if(k===_lastk)return'';_lastk=k;const n=L.filter(x=>(DD(x).key||'')===k).length;return'<div class="gh">'+(k?kwd(k)+' · '+kshort(k)+'.'+k.slice(0,4):'ללא תאריך ברור')+' <span>'+n+'</span></div>'};
