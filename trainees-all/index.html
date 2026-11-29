@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חניכי הקורס · קורס אתרוג ל״ו</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=8">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=8">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { font-family:'Rubik',-apple-system,'Segoe UI',Arial,sans-serif; }
+  body {
+    min-height:100vh;
+    background: linear-gradient(160deg,#fdf2f8 0%,#eff6ff 30%,#ecfdf5 62%,#fffbeb 100%);
+    background-attachment: fixed;
+    color:#1e293b;
+    padding: calc(20px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .card {
+    background: rgba(255,255,255,.62);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 26px;
+    box-shadow: 0 10px 34px rgba(100,116,180,.13);
+    padding: 20px 18px;
+    margin-bottom: 16px;
+  }
+  header.card { text-align:center; padding:26px 18px 22px; }
+  .logo-link { display:inline-flex; align-items:center; justify-content:center; width:76px; height:76px;
+               border-radius:50%; margin-bottom:14px; text-decoration:none;
+               background: rgba(255,255,255,.55);
+               backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+               border: 1px solid rgba(255,255,255,.85);
+               box-shadow: 0 8px 22px rgba(100,116,180,.16);
+               transition: transform .18s ease, box-shadow .18s ease; }
+  .logo-link:hover { box-shadow: 0 10px 26px rgba(100,116,180,.22); }
+  .logo-link:active { transform: scale(.93); }
+  .logo-link img { width:62px; height:62px; object-fit:contain; display:block; }
+  h1 { font-size:30px; font-weight:800; letter-spacing:-.3px;
+       background: linear-gradient(90deg,#be185d,#6d28d9,#0369a1);
+       -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { margin-top:6px; font-size:14px; color:#64748b; font-weight:500; }
+  h2 { font-size:17px; font-weight:700; color:#334155; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  h2 .dot { width:9px; height:9px; border-radius:50%; flex:none; }
+
+  /* stats */
+  .stats { display:flex; flex-wrap:wrap; gap:10px; }
+  .stat { flex:1 1 140px; background:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.9);
+          border-radius:18px; padding:12px 14px; text-align:center; }
+  .stat b { display:block; font-size:24px; font-weight:800; }
+  .stat span { font-size:12.5px; color:#64748b; font-weight:600; }
+  .s1 b{color:#be185d}.s2 b{color:#0369a1}.s3 b{color:#6d28d9}.s4 b{color:#0f766e}.s5 b{color:#c2410c}
+
+  /* controls */
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .fchip { border:none; cursor:pointer; border-radius:999px; padding:7px 16px; font-family:inherit;
+           font-size:14px; font-weight:700; background:rgba(148,163,184,.16); color:#475569; }
+  .fchip.on { background:#1e293b; color:#fff; }
+  #q { flex:1; min-width:150px; border:1px solid rgba(148,163,184,.4); border-radius:999px;
+       padding:8px 16px; font-family:inherit; font-size:14px; background:rgba(255,255,255,.8); color:#1e293b; }
+  #q:focus { outline:2px solid #6d28d9; border-color:transparent; }
+  .cnt { font-size:12.5px; color:#64748b; font-weight:600; margin-top:8px; }
+
+  /* table (desktop) */
+  .tblwrap { overflow-x:auto; border-radius:18px; border:1px solid rgba(148,163,184,.25); background:rgba(255,255,255,.55); }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th,td { padding:8px 10px; text-align:right; white-space:nowrap; }
+  thead th { position:sticky; top:0; background:#1e293b; color:#fff; font-size:12px; font-weight:700; z-index:1; }
+  tbody tr + tr td { border-top:1px solid rgba(148,163,184,.18); }
+  tbody tr:hover { background:rgba(109,40,217,.06); }
+  td.num, th.num { direction:ltr; text-align:left; font-variant-numeric:tabular-nums; }
+  .g { display:inline-block; min-width:22px; text-align:center; border-radius:999px; padding:1px 7px; font-size:11.5px; font-weight:700; }
+  .gz { background:#dbeafe; color:#1d4ed8; }
+  .gn { background:#fce7f3; color:#be185d; }
+  .lbl { display:inline-block; border-radius:8px; padding:1px 8px; font-size:11.5px; font-weight:700; margin:1px 2px; }
+  .lbl.green { background:#bbf7d0; color:#166534; }
+  .lbl.red { background:#fecaca; color:#991b1b; }
+  .lbl.amber { background:#fde68a; color:#78350f; }
+  .lbl.gray { background:#e2e8f0; color:#334155; }
+  .gu { background:#e2e8f0; color:#475569; }
+  .pend { color:#b45309; font-weight:600; font-size:12px; }
+  .lbl.blue  { background:#93c5fd; color:#1e3a8a; }
+  .empty { color:#cbd5e1; }
+
+  /* cards (mobile) */
+  .cards { display:none; }
+  .tcard { background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.9); border-radius:18px; padding:13px 15px; margin-bottom:10px; }
+  .tcard .nm { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tcard .nm b { font-size:16.5px; font-weight:800; color:#0f172a; }
+  .tcard .grid { display:grid; grid-template-columns:1fr 1fr; gap:5px 14px; margin-top:9px; }
+  .tcard .kv { font-size:12.5px; }
+  .tcard .kv span { display:block; color:#94a3b8; font-weight:600; font-size:11px; }
+  .tcard .kv b { font-weight:600; color:#334155; font-variant-numeric:tabular-nums; }
+  .tcard .lbls { margin-top:8px; }
+
+  @media (max-width:860px) {
+    .tblwrap { display:none; }
+    .cards { display:block; }
+    .wrap { max-width:480px; }
+    h1 { font-size:26px; }
+  }
+
+  .teams { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+  .team { border-radius:18px; padding:12px 14px; border:1px solid rgba(255,255,255,.9); }
+  .team h3 { font-size:16px; font-weight:800; color:#0f172a; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .team h3 span { font-size:12px; font-weight:700; color:#475569; background:rgba(255,255,255,.65); border-radius:999px; padding:1px 9px; }
+  .team div.m { font-size:14px; font-weight:600; color:#1e293b; padding:5px 0; }
+  .team div.m + div.m { border-top:1px solid rgba(15,23,42,.1); }
+  @media (max-width:860px){ .teams { grid-template-columns:1fr 1fr; gap:8px; } .team{padding:10px 11px;} .team div.m{font-size:13px;} }
+  .team { cursor:pointer; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+          touch-action:manipulation; transition:transform .18s ease, box-shadow .18s ease; }
+  .team.pressing { transform:scale(.965); box-shadow:0 4px 16px rgba(100,116,180,.22); }
+  .team.open { grid-column:1 / -1; box-shadow:0 10px 28px rgba(100,116,180,.20); }
+  .team .details { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
+  .team.open .details { grid-template-rows:1fr; }
+  .team .dwrap { overflow:hidden; min-height:0; }
+  .team.open .mlist { display:none; }
+  .dtitle { font-size:11px; font-weight:700; color:#64748b; margin:8px 0 2px; }
+  .dt { background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.75); border-radius:14px; padding:9px 12px; margin-top:7px; }
+  .dt .dnm { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .dt .dnm b { font-size:14.5px; font-weight:800; color:#0f172a; }
+  .dgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:4px 14px; }
+  .dgrid .kv { font-size:12.5px; }
+  .dgrid .kv span { display:block; color:#94a3b8; font-weight:600; font-size:11px; }
+  .dgrid .kv b { font-weight:600; color:#334155; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .dt .lbls { margin-top:6px; }
+
+  .ph { border:none; background:none; font:inherit; font-weight:inherit; color:inherit; cursor:pointer;
+        padding:0; direction:ltr; unicode-bidi:embed; border-radius:6px; }
+  .ph:hover { text-decoration:underline dotted; }
+  .ph.copied { color:#16a34a; font-weight:700; text-decoration:none; }
+  .lp-hint { font-size:12px; color:#94a3b8; font-weight:500; margin:-6px 0 10px; }
+  .updated { text-align:center; font-size:12px; color:#94a3b8; margin-top:4px; font-weight:500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="card">
+    <a class="logo-link" href="https://etrog-lv.github.io/" aria-label="סמל קורס אתרוג ל״ו · לדף הבית של הקורס">
+      <img src="../logo.png?v=8" alt="סמל קורס אתרוג ל״ו">
+    </a>
+    <h1>חניכי קורס אתרוג ל״ו</h1>
+    <div class="sub">כל המגמות · כל החניכים והפרטים</div>
+  </header>
+
+  <section class="card">
+    <h2><span class="dot" style="background:#6d28d9"></span>תמונת מצב</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="dot" style="background:#be185d"></span>חלוקה לפי מפקדים</h2>
+    <div class="lp-hint">לחיצה ארוכה על צוות מציגה את פרטי החניכים שלו · לחיצה על צוות פתוח סוגרת אותו</div>
+    <div class="teams" id="teams"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="dot" style="background:#0369a1"></span>רשימת החניכים</h2>
+    <div class="controls">
+      <button class="fchip on" data-f="all">הכל</button>
+      <button class="fchip" data-f="ז">זכר</button>
+      <button class="fchip" data-f="נ">נקבה</button>
+      <button class="fchip" data-f="תמ״א">תמ״א</button>
+      <button class="fchip" data-f="יעדים">יעדים</button>
+      <button class="fchip" data-f="דאטה">דאטה</button>
+      <input id="q" type="search" placeholder="חיפוש שם, עיר, טלפון...">
+    </div>
+    <div class="cnt" id="cnt"></div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>שם פרטי</th><th>שם משפחה</th><th>מין</th>
+          <th class="num">מספר אישי</th><th class="num">ת״ז</th><th>מגמה</th>
+          <th>עיר מגורים</th><th class="num">טלפון</th><th class="num">תאריך גיוס</th><th>מפקד</th><th>פרופיל</th><th>הערות</th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <div class="updated" id="upd"></div>
+</div>
+
+<script src="data.js?v=1"></script>
+<script>
+(function(){
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtPhone = p => p.length===9 ? '0'+p.slice(0,2)+'-'+p.slice(2) : (p.length===10 ? p.slice(0,3)+'-'+p.slice(3) : p);
+  const rawPhone = p => p.length===9 ? '0'+p : p;
+  const phoneBtn = p => { const f=fmtPhone(p); return `<button type="button" class="ph" data-p="${esc(rawPhone(p))}" data-label="${esc(f)}" title="העתק מספר">${esc(f)}</button>`; };
+  const gc = t => t.gender==='ז'?'gz':(t.gender==='נ'?'gn':'gu');
+  const gt = t => t.gender==='ז'?'זכר':(t.gender==='נ'?'נקבה':'לא צוין');
+  const gt1 = t => t.gender||'—';
+  const idv = t => t.id ? esc(t.id) : '<span class="pend">'+esc(t.idNote||'חסר')+'</span>';
+  const cell = v => v ? esc(v) : '<span class="empty">—</span>';
+  const lbls = t => (t.labels||[]).map(l=>`<span class="lbl ${l.c}">${esc(l.t)}</span>`).join('');
+
+  // stats
+  const z = TRAINEES.filter(t=>t.gender==='ז').length, n = TRAINEES.filter(t=>t.gender==='נ').length, u = TRAINEES.length - z - n;
+  document.getElementById('stats').innerHTML =
+    `<div class="stat s1"><b>${TRAINEES.length}</b><span>חניכים</span></div>`+
+    `<div class="stat s2"><b>${z}</b><span>זכר</span></div>`+
+    `<div class="stat s3"><b>${n}</b><span>נקבה</span></div>`+(u?`<div class="stat s5"><b>${u}</b><span>מין לא צוין (דאטה)</span></div>`:'')+['תמ״א','יעדים','דאטה'].map((m,k)=>`<div class="stat s${k+2}"><b>${TRAINEES.filter(t=>t.mg===m).length}</b><span>${m}</span></div>`).join('');
+
+  const teamOf = {};
+  TEAMS.forEach(T=>{ if(T.cmd.indexOf('דאטה')===0) return; T.members.forEach(n=>teamOf[n]=T.cmd); });
+  const byName = {};
+  TRAINEES.forEach(t=>byName[t.first+' '+t.last]=t);
+  function detBlock(n){
+    const t = byName[n];
+    if(!t) return '';
+    return `<div class="dt">
+      <div class="dnm"><b>${esc(t.first)} ${esc(t.last)}</b><span class="g ${gc(t)}">${gt(t)}</span></div>
+      <div class="dgrid">
+        <div class="kv"><span>מספר אישי</span><b>${t.candidate?esc(t.candidate):'—'}</b></div>
+        <div class="kv"><span>ת״ז</span><b>${idv(t)}</b></div>
+        <div class="kv"><span>פרופיל</span><b>${t.profile?esc(t.profile):'—'}</b></div>
+        <div class="kv"><span>עיר מגורים</span><b>${t.city?esc(t.city):'—'}</b></div>
+        <div class="kv"><span>טלפון</span><b>${phoneBtn(t.phone)}</b></div>
+        <div class="kv"><span>תאריך גיוס</span><b>${cell(t.date)}</b></div>
+      </div>
+      ${t.labels?`<div class="lbls">${lbls(t)}</div>`:''}
+    </div>`;
+  }
+  document.getElementById('teams').innerHTML = TEAMS.map(T=>`<div class="team" style="background:${T.color}"><h3>${esc(T.cmd)}<span>${T.members.length}</span></h3><div class="mlist">${T.members.map(n=>`<div class="m">${esc(n)}</div>`).join('')}</div><div class="details"><div class="dwrap"><div class="dtitle">פרטי החניכים</div>${T.members.map(detBlock).join('')}</div></div></div>`).join('');
+
+  // long-press (touch/mouse) + force-press (3D Touch / Force Touch) to expand a team's trainee details inline
+  const LP_MS = 480, LP_TOL = 12;
+  function toggleTeam(el){
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.team.open').forEach(x=>x.classList.remove('open'));
+    if(!wasOpen) el.classList.add('open');
+  }
+  document.querySelectorAll('.team').forEach(el=>{
+    let timer=null, sx=0, sy=0, fired=false, active=false, lastTouch=0;
+    const cancel = ()=>{ clearTimeout(timer); timer=null; el.classList.remove('pressing'); };
+    const fire = ()=>{ if(fired) return; fired=true; cancel(); if(navigator.vibrate) navigator.vibrate(12); toggleTeam(el); };
+    const start = (x,y)=>{ cancel(); fired=false; active=true; sx=x; sy=y;
+      el.classList.add('pressing');
+      timer=setTimeout(fire, LP_MS); };
+    const move = (x,y)=>{ if(!active) return; if(Math.abs(x-sx)>LP_TOL||Math.abs(y-sy)>LP_TOL){ cancel(); active=false; } };
+    const end = ()=>{ cancel(); active=false; lastTouch=Date.now(); };
+    const mouseGuard = ()=>Date.now()-lastTouch<700;
+    el.addEventListener('touchstart', e=>{ lastTouch=Date.now(); const t=e.touches[0]; start(t.clientX,t.clientY); }, {passive:true});
+    el.addEventListener('touchmove', e=>{ const t=e.touches[0]; move(t.clientX,t.clientY);
+      if(active && typeof t.force==='number' && t.force>0.55) fire(); }, {passive:true});
+    el.addEventListener('touchend', end);
+    el.addEventListener('touchcancel', end);
+    el.addEventListener('touchforcechange', e=>{ const t=e.touches&&e.touches[0];
+      if(active && t && typeof t.force==='number' && t.force>0.55) fire(); });
+    el.addEventListener('webkitmouseforcechanged', e=>{ if(e.webkitForce>=2) fire(); });
+    el.addEventListener('mousedown', e=>{ if(mouseGuard()) return; if(e.button===0) start(e.clientX,e.clientY); });
+    el.addEventListener('mousemove', e=>{ if(mouseGuard()) return; move(e.clientX,e.clientY); });
+    el.addEventListener('mouseup', ()=>{ if(mouseGuard()) return; cancel(); active=false; });
+    el.addEventListener('mouseleave', ()=>{ if(mouseGuard()) return; cancel(); active=false; });
+    el.addEventListener('contextmenu', e=>e.preventDefault());
+    el.addEventListener('click', ()=>{ if(fired){ fired=false; return; }
+      if(el.classList.contains('open')) toggleTeam(el); });
+  });
+
+  let filter='all', q='';
+  function render(){
+    const rows = TRAINEES.map((t,i)=>({t,i})).filter(({t})=>{
+      if((filter==='ז'||filter==='נ') && t.gender!==filter) return false;
+      if(filter!=='all' && filter!=='ז' && filter!=='נ' && t.mg!==filter) return false;
+      if(q){
+        const hay=(t.first+' '+t.last+' '+(teamOf[t.first+' '+t.last]||'')+' '+t.city+' '+t.mg+' '+t.phone+' '+t.candidate+' '+t.id).toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    document.getElementById('cnt').textContent = `מציג ${rows.length} מתוך ${TRAINEES.length}`;
+    document.getElementById('tb').innerHTML = rows.map(({t,i})=>`<tr>
+      <td>${i+1}</td><td>${esc(t.first)}</td><td>${esc(t.last)}</td>
+      <td><span class="g ${gc(t)}">${gt1(t)}</span></td>
+      <td class="num">${cell(t.candidate)}</td><td class="num">${idv(t)}</td><td>${esc(t.mg)}</td>
+      <td>${cell(t.city)}</td><td class="num">${phoneBtn(t.phone)}</td>
+      <td class="num">${cell(t.date)}</td><td>${cell(teamOf[t.first+' '+t.last])}</td><td>${cell(t.profile)}</td><td>${lbls(t)||'<span class="empty">—</span>'}</td>
+    </tr>`).join('');
+    document.getElementById('cards').innerHTML = rows.map(({t,i})=>`<div class="tcard">
+      <div class="nm"><b>${esc(t.first)} ${esc(t.last)}</b>
+        <span class="g ${gc(t)}">${gt(t)}</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600">#${i+1}</span></div>
+      <div class="grid">
+        <div class="kv"><span>מספר אישי</span><b>${t.candidate?esc(t.candidate):'—'}</b></div>
+        <div class="kv"><span>ת״ז</span><b>${idv(t)}</b></div>
+        <div class="kv"><span>פרופיל</span><b>${t.profile?esc(t.profile):'—'}</b></div>
+        <div class="kv"><span>מגמה</span><b>${esc(t.mg)}</b></div>
+        <div class="kv"><span>עיר</span><b>${t.city?esc(t.city):'—'}</b></div>
+        <div class="kv"><span>טלפון</span><b>${phoneBtn(t.phone)}</b></div>
+        <div class="kv"><span>תאריך גיוס</span><b>${cell(t.date)}</b></div>
+        <div class="kv"><span>מפקד</span><b>${esc(teamOf[t.first+' '+t.last]||'—')}</b></div>
+      </div>
+      ${t.labels?`<div class="lbls">${lbls(t)}</div>`:''}
+    </div>`).join('');
+  }
+  document.querySelectorAll('.fchip').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); filter=b.dataset.f; render();
+  }));
+  document.getElementById('q').addEventListener('input',e=>{ q=e.target.value.trim().toLowerCase(); render(); });
+
+  // tap a phone number to copy it (with visible feedback); kept clear of the team long-press
+  function phoneCopied(b, ok){
+    b.classList.add('copied');
+    b.textContent = ok ? 'הועתק ✓' : b.dataset.label;
+    setTimeout(()=>{ b.classList.remove('copied'); b.textContent = b.dataset.label; }, 1200);
+  }
+  function copyPhone(b){
+    const num = b.dataset.p;
+    const legacy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = num; ta.style.position='fixed'; ta.style.opacity='0'; ta.style.top='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      let ok=false; try { ok = document.execCommand('copy'); } catch(e) {}
+      ta.remove(); phoneCopied(b, ok);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(num).then(()=>phoneCopied(b,true), legacy);
+    } else legacy();
+  }
+  ['click','touchstart','mousedown'].forEach(ev=>
+    document.addEventListener(ev, e=>{
+      const b = e.target.closest && e.target.closest('.ph');
+      if(!b) return;
+      e.stopPropagation();
+      if(ev==='click'){ e.preventDefault(); copyPhone(b); }
+    }, true));
+
+  document.getElementById('upd').textContent = 'עודכן לאחרונה: ' + UPDATED;
+  render();
+})();
+</script>
+</body>
+</html>
