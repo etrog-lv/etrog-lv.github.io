@@ -24,7 +24,7 @@ function zip(files){
   var all=parts.concat(cen,[new Uint8Array(end.buffer)]),n=0;all.forEach(function(x){n+=x.length});
   var out=new Uint8Array(n),p=0;all.forEach(function(x){out.set(x,p);p+=x.length});return out;
 }
-var HEAD=["ענף","קורס","בקשה לשריון אולם (נגב/ שילה)","תאריך","שעת כניסה לאולם","שעת יציאה מהאולם","מהות/מטרת האירוע",null,"כמויות אנשים"];
+var HEAD=["ענף","קורס","בקשה לשריון אולם (נגב/שילה)","תאריך","שעת כניסה לאולם","שעת יציאה מהאולם","מהות/מטרת האירוע",null,"כמויות אנשים"];
 function colL(i){return"ABCDEFGHI"[i]}
 function build(rows,logo){
   var ss=[],idx={};
@@ -38,7 +38,7 @@ function build(rows,logo){
   row(3,"",18);row(4,"",30);
   row(5,sc(5,0,"פורמט בקשה לשריון אולם",2),30);
   row(6,"",16);
-  row(7,sc(7,0,"שילה/ נגב",2),30);
+  row(7,sc(7,0,"נגב/שילה",2),30);
   row(8,"",18);row(9,"",18);
   var h="";
   for(var c=0;c<9;c++){h+=c===7?'<c r="H10" s="1" t="s"><v>'+S("\u0001contact")+'</v></c>':sc(10,c,HEAD[c],1)}
