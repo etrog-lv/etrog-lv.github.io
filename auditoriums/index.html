@@ -40,7 +40,6 @@ html[data-theme=dark] .add-icon{color:#12151f}
 .chip{display:inline-block;border-radius:30px;padding:2px 11px;font-size:12px;font-weight:700}
 .chip.shilo{background:var(--shilo);color:var(--shilo-t)}.chip.negev{background:var(--negev);color:var(--negev-t)}
 .time{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.hl{background:#fff3a3;border-radius:6px;padding:0 5px}
 .contact{margin-top:8px;font-size:13px}
 .contact a{color:var(--blue);text-decoration:none;font-weight:600;direction:ltr;unicode-bidi:isolate}
 .flag{font-size:11px;color:var(--muted)}
@@ -118,7 +117,7 @@ function render(){
   var p=isPast(e,now);
   h+='<div class="card'+(p?' past':'')+'"><div class="day"><b>'+e.day+'</b><span>'+(yr(e)?'':'יום '+'אבגדהוש'[WD.indexOf(e.wd)]+'׳')+'</span></div><div>'
    +'<p class="ttl">'+esc(e.t)+'</p><div class="row"><span class="chip '+(e.hall=="שילה"?'shilo':'negev')+'">'+e.hall+'</span>'
-   +'<span class="time'+(e.hl.indexOf("in")>=0?' hl':'')+'">'+e.a+'–'+e.b+'</span><span'+(e.hl.indexOf("ppl")>=0?' class="hl"':'')+'>'+e.ppl+' אנשים</span>'
+   +'<span class="time">'+e.a+'–'+e.b+'</span><span>'+e.ppl+' אנשים</span>'
    +(e.hl.indexOf('unc')>=0?'<span class="flag">הכתוב בכותרת לא ברור בצילום</span>':'')+(p?'<span class="done">עבר</span>':'')+'</div>'
    +'<div class="contact">'+esc(e.n)+'</div>'
    +(e.shown?'<div class="flag">בטבלה: '+e.shown+' · שנה לא מאושרת</div>':'')
