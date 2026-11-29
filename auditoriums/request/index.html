@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>בקשת שריון אולם · מגמת תמ״א</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../theme.css"><script src="../theme.js"></script>
+<style>
+:root{--ink:#202739;--muted:#737c8e;--line:#e6e9f1;--blue:#4863da;--glass:rgba(255,255,255,.92);--field:#fff}
+html[data-theme=dark]{--field:#1c2132}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}
+html[data-theme=dark] body{background:#12151f}
+button,input,select,textarea{font:inherit;color:inherit}
+main{max-width:620px;margin:auto;padding:20px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+header a.b{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo{width:42px;height:48px;object-fit:contain}
+.brand{font-size:14px;font-weight:700}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+h1{font-size:clamp(24px,6vw,32px);margin:0 0 6px;line-height:1.2}
+.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+form,.box{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+label:first-child{margin-top:0}
+input,select{width:100%;min-height:48px;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:8px 12px;font-size:16px}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{margin:0;font-weight:600}
+.seg input{position:absolute;opacity:0;pointer-events:none;width:1px}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);background:var(--field);border-radius:12px;font-size:14px;text-align:center;padding:4px}
+.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+details{margin-top:12px;font-size:13px}summary{cursor:pointer;color:var(--muted);min-height:32px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:30px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin-top:16px;cursor:pointer}
+html[data-theme=dark] .btn{color:#12151f}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink);margin-top:10px}
+.err{color:#c0392b;font-size:13px;margin-top:10px;min-height:18px}
+html[data-theme=dark] .err{color:#ff8a7a}
+.it{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.it:first-of-type{border-top:0}
+.it div{flex:1;font-size:14px}.it small{color:var(--muted);display:block}
+.it button{border:1px solid var(--line);background:transparent;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer}
+.note{font-size:12px;color:var(--muted);line-height:1.7}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<main>
+<header><a class="b" href="/"><img class="logo" src="/logo.png" alt="סמל קורס אתרוג"><div class="brand">קורס אתרוג מגמת תמ״א<small>מחזור ל״ו</small></div></a><button class="theme-btn" id="themeBtn" type="button" aria-label="מצב כהה או בהיר">🌙</button></header>
+<h1>בקשת שריון אולם חדש</h1>
+<p class="sub">ממלאים את הפרטים, מוסיפים לרשימה ומייצאים לקובץ Excel בפורמט בקשה לשריון אולם.</p>
+<form id="f" novalidate>
+<label>אולם</label>
+<div class="seg" role="radiogroup" aria-label="אולם">
+<label><input type="radio" name="hall" value="נגב"><span>נגב</span></label>
+<label><input type="radio" name="hall" value="שילה"><span>שילה</span></label>
+<label><input type="radio" name="hall" value="נגב/ שילה" checked><span>נגב/ שילה</span></label>
+</div>
+<label for="date">תאריך</label><input id="date" type="date" required>
+<div class="two"><div><label for="a">שעת כניסה</label><input id="a" type="time" required></div><div><label for="b">שעת יציאה</label><input id="b" type="time" required></div></div>
+<label for="purpose">מהות/מטרת האירוע</label><input id="purpose" type="text" placeholder="למשל: הרצאה לקורס אתרוג" required>
+<label for="cn">איש קשר, מוביל האירוע והחתום על האולם</label><input id="cn" type="text" autocomplete="name" required>
+<label for="cp">טלפון</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" required>
+<label for="ppl">כמות אנשים</label><input id="ppl" type="text" inputmode="numeric" placeholder="למשל 80-90" required>
+<details><summary>ענף וקורס (ברירת מחדל)</summary>
+<div class="two"><div><label for="br">ענף</label><input id="br" type="text" value="מחקר"></div><div><label for="co">קורס</label><input id="co" type="text" value="אתרוג"></div></div></details>
+<div class="err" id="err" role="alert"></div>
+<button class="btn" type="submit">הוסף לרשימה</button>
+</form>
+<section class="box" id="lb" hidden>
+<b>הבקשות ברשימה (<span id="n">0</span>)</b>
+<div id="list"></div>
+<button class="btn" id="x" type="button">ייצוא ל-Excel</button>
+<button class="btn sec" id="clr" type="button">ניקוי הרשימה</button>
+</section>
+<p class="note">הבקשה לא נשלחת ולא נשמרת באתר ולא מופיעה בלוח. הרשימה נשמרת רק בדפדפן שלך, וקובץ ה-Excel נוצר במכשיר. את הקובץ שולחים לגורם המאשר בעצמך. <a href="../">חזרה ללוח השריונים</a></p>
+</main>
+<script src="xlsx.js"></script>
+<script>
+var KEY="aud-req-draft-v1",Q=[],$=function(i){return document.getElementById(i)};
+try{Q=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Q))}catch(e){}}
+function dmy(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function draw(){
+ $("lb").hidden=!Q.length;$("n").textContent=Q.length;
+ $("list").innerHTML=Q.map(function(q,i){return'<div class="it"><div><b>'+esc(q.purpose)+'</b><small>'+esc(q.date)+' · <span class="ltr">'+q.entry+'–'+q.exit+'</span> · '+esc(q.hall)+'</small><small>'+esc(q.contact.replace("\n"," · "))+' · '+esc(q.people)+' אנשים</small></div><button type="button" data-i="'+i+'" aria-label="הסרת בקשה">✕</button></div>'}).join("");
+}
+$("f").addEventListener("submit",function(ev){
+ ev.preventDefault();var e=$("err");e.textContent="";
+ var hall=document.querySelector('input[name=hall]:checked').value,v={date:$("date").value,a:$("a").value,b:$("b").value,p:$("purpose").value.trim(),n:$("cn").value.trim(),ph:$("cp").value.trim(),pp:$("ppl").value.trim()};
+ if(!v.date||!v.a||!v.b||!v.p||!v.n||!v.ph||!v.pp){e.textContent="חסרים פרטים. יש למלא את כל השדות.";return}
+ if(v.b<=v.a){e.textContent="שעת היציאה חייבת להיות אחרי שעת הכניסה.";return}
+ if(v.ph.replace(/\D/g,"").length<9){e.textContent="מספר הטלפון קצר מדי.";return}
+ Q.push({branch:$("br").value.trim(),course:$("co").value.trim(),hall:hall,date:dmy(v.date),entry:v.a,exit:v.b,purpose:v.p,contact:v.n+"\n"+v.ph.replace(/[^\d+]/g,""),people:v.pp});
+ save();draw();["date","a","b","purpose","cn","cp","ppl"].forEach(function(i){$(i).value=""});$("lb").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("list").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;Q.splice(+b.dataset.i,1);save();draw()});
+$("clr").onclick=function(){if(confirm("לנקות את כל הבקשות מהרשימה?")){Q=[];save();draw()}};
+$("x").onclick=function(){
+ fetch("logo-xlsx.png").then(function(r){return r.ok?r.arrayBuffer():null}).catch(function(){return null}).then(function(ab){
+  var bytes=buildXlsx(Q,ab?new Uint8Array(ab):null);
+  var blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="בקשה לשריון אולם.xlsx";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
+ });
+};
+draw();
+</script>
+</body>
+</html>
