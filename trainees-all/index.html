@@ -196,6 +196,22 @@ html.etrog-ndark .tabs .ind,html.etrog-ndark .sw .ind{background:linear-gradient
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
 html.tswap *,html.tswap *::before,html.tswap *::after{transition:background-color .5s,color .5s,border-color .5s,box-shadow .5s!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+.dt{background:rgba(255,255,255,.58);border-radius:14px;padding:9px 12px;margin-bottom:8px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),0 1px 3px rgba(30,30,70,.08)}
+html.etrog-ndark .dt{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+.dt .dnm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.dt .dnm b{font-size:14.5px;font-weight:800}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:4px 14px}
+.dgrid .kv{font-size:12.5px}.dgrid .kv span{display:block;opacity:.55;font-weight:600;font-size:11px}
+.dgrid .kv b{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dt .lbls{margin-top:6px}
+.g{display:inline-block;min-width:22px;text-align:center;border-radius:999px;padding:1px 7px;font-size:11.5px;font-weight:700}
+.gz{background:#dbeafe;color:#1d4ed8}.gn{background:#fce7f3;color:#be185d}.gu{background:#e2e8f0;color:#475569}
+.lbl{display:inline-block;border-radius:8px;padding:1px 8px;font-size:11.5px;font-weight:700;margin:1px 2px}
+.lbl.green{background:#bbf7d0;color:#166534}.lbl.red{background:#fecaca;color:#991b1b}.lbl.amber{background:#fde68a;color:#78350f}
+.lbl.chk{background:#fff7ed;color:#9a3412;border:1px dashed #ea580c}.lbl.gray{background:#e2e8f0;color:#334155}.lbl.blue{background:#93c5fd;color:#1e3a8a}
+.dt .ph{color:inherit;font:inherit;font-weight:600;min-height:0;padding:0;border:0;background:none;cursor:pointer;direction:ltr;unicode-bidi:embed;text-decoration:underline dotted;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.dt .ph:active{opacity:.55}
 </style>
 <script src="/theme.js"></script>
 </head>
@@ -228,8 +244,9 @@ function run(T,TM,d,root){
   root.innerHTML=`<div class="phone"><div class="amb" id="amb"></div><div class="etop"></div><div class="top"><div class="gl grp2"><button class="gb" data-a="mode" aria-label="תצוגה בהירה או כהה">${IC.mode}</button><button class="gb rst" data-a="reset" aria-label="ניקוי סינון">${IC.rst}</button><a class="gb" href="https://etrog-lv.github.io/" aria-label="לדף הבית של הקורס">${IC.home}</a></div><div class="gl tpill" id="tp">חניכי הקורס</div></div><div class="scr" id="scr"><div id="in"></div></div><div class="bot" id="bot"></div></div>`;
   const scr=root.querySelector('#scr'),inn=root.querySelector('#in'),bot=root.querySelector('#bot'),tp=root.querySelector('#tp'),amb=root.querySelector('#amb'),rb=root.querySelector('.rst');
   const toast=m=>{let e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast gl';document.body.appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1400)};
-  const copy=s=>{const ok=()=>toast('המספר הועתק');try{navigator.clipboard.writeText(s).then(ok,fb)}catch(e){fb()}function fb(){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()}};
-  const det=t=>`<div class="det"><div class="di"><div class="dp"><dl class="dl"><dt>${CL(t)}</dt><dd class="n">${esc(t.candidate)||'—'}</dd><dt>ת״ז</dt><dd class="n">${t.id?esc(t.id):'<span style="color:var(--tx2)">'+esc(t.idNote||'חסר')+'</span>'}</dd><dt>עיר</dt><dd>${esc(t.city)||'<span style="color:var(--tx2)">לא צוינה</span>'}</dd><dt>טלפון</dt><dd class="n">${tel2(t)}</dd><dt>מסלול</dt><dd>${esc(t.mg)}${t.profile?' · פרופיל '+esc(t.profile):''}</dd>${t.rank?'<dt>דרגה</dt><dd>'+esc(t.rank)+'</dd>':''}<dt>צוות</dt><dd>${esc(teamOf[full(t)]||'לא שויך')}</dd><dt>גיוס</dt><dd class="n">${esc(t.date)}</dd>${t.labels.length?'<dt>הערות</dt><dd>'+t.labels.map(l=>'<span class="tag">'+esc(l.t)+'</span>').join(' ')+'</dd>':''}</dl><div class="acts"><a href="tel:${tel(t)}">חיוג</a><button data-copy="${tel(t)}">${IC.copy}העתקת מספר</button></div></div></div></div>`;
+  const dtc=(t,x)=>{const g=t.gender==='ז'?'gz':t.gender==='נ'?'gn':'gu',kv=(l,v)=>'<div class="kv"><span>'+l+'</span><b>'+v+'</b></div>';return '<div class="dt"><div class="dnm"><b>'+esc(full(t))+'</b><span class="g '+g+'">'+GL[t.gender]+'</span></div><div class="dgrid">'+kv(CL(t),t.candidate?esc(t.candidate):'—')+kv('ת״ז',t.id?esc(t.id):esc(t.idNote||'—'))+kv('פרופיל',t.profile?esc(t.profile):'—')+(t.rank?kv('דרגה',esc(t.rank)):'')+kv('עיר מגורים',t.city?esc(t.city):'—')+kv('טלפון','<button type="button" class="ph" data-copy="'+tel(t)+'" title="הקשה להעתקה">'+tel2(t)+'</button>')+kv('תאריך גיוס',esc(t.date)||'—')+(x||'')+'</div>'+(t.labels.length?'<div class="lbls">'+t.labels.map(l=>'<span class="lbl '+esc(l.c||'gray')+'">'+esc(l.t)+'</span>').join('')+'</div>':'')+'</div>'};
+  const copy=s=>{const ok=()=>toast('הועתק ✓');try{navigator.clipboard.writeText(s).then(ok,fb)}catch(e){fb()}function fb(){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()}};
+  const det=t=>`<div class="det"><div class="di"><div class="dp">${dtc(t,'<div class="kv"><span>צוות</span><b>'+esc(teamOf[full(t)]||'לא שויך')+'</b></div>')}</div></div></div>`;
   const ini=t=>esc((t.first||'?')[0]);
   const rowA=t=>{const k=full(t);return `<div class="row${S.open.has(k)?' o':''}" data-k="${esc(k)}"><button class="rh" data-t="${esc(k)}"><span class="av" style="--c:${TC[t.mg]}">${ini(t)}</span><span class="tx"><div class="nm">${esc(k)}</div><div class="ln">${esc(t.mg)}${t.city?' · '+esc(t.city):''}${t.gender?' · <i class="dot" style="--c:'+GC[t.gender]+'"></i>'+GL[t.gender]:''}</div></span>${IC.chev}</button>${det(t)}</div>`};
   const rowB=t=>{const k=full(t);return `<div class="card"><div class="row${S.open.has(k)?' o':''}" data-k="${esc(k)}"><button class="rh" data-t="${esc(k)}"><span class="av" style="--c:${TC[t.mg]}">${ini(t)}</span><span class="tx"><div class="nm">${esc(k)}</div><div class="ln">${esc(t.mg)} · ${esc(teamOf[k]||'ללא צוות')}</div></span><span class="call" data-copy="${tel(t)}" role="button" aria-label="העתקת מספר">${IC.phone}</span></button>${det(t)}</div></div>`};
@@ -248,7 +265,7 @@ function run(T,TM,d,root){
     let h=`<h1>חניכי הקורס</h1><div class="big"><b>${L.length}</b><span>${L.length===T.length?'חניכים':'מתוך '+T.length+' חניכים'}</span></div>${col(gI(),'g','מין')}${col(kI(),'k','מסלול')}`;
     if(S.tab==='t')return h+`<div class="sec"><span>צוותים</span></div><div class="cards">${teams()}</div>`;
     return h+(L.length?`<div class="sec"><span>חניכים</span><span>${L.length}</span></div><div class="cards">${L.map(rowB).join('')}</div>`:empty());}
-  const memDet=n=>{const t=T.find(x=>full(x)===n);if(!t)return `<div class="mdet"><b>${esc(n)}</b></div>`;return `<div class="mdet"><div class="mn"><b>${esc(full(t))}</b><span><i class="dot" style="--c:${GC[t.gender]}"></i>${GL[t.gender]}</span></div><dl class="dl"><dt>${CL(t)}</dt><dd class="n">${esc(t.candidate)||'—'}</dd><dt>ת״ז</dt><dd class="n">${t.id?esc(t.id):'—'}</dd><dt>פרופיל</dt><dd class="n">${esc(t.profile)||'—'}</dd>${t.rank?'<dt>דרגה</dt><dd>'+esc(t.rank)+'</dd>':''}<dt>עיר</dt><dd>${esc(t.city)||'—'}</dd><dt>טלפון</dt><dd class="n"><button class="ph" data-copy="${tel(t)}">${tel2(t)}</button></dd><dt>גיוס</dt><dd class="n">${esc(t.date)}</dd></dl>${t.labels.length?'<div style="margin-top:6px">'+t.labels.map(l=>'<span class="tag">'+esc(l.t)+'</span>').join(' ')+'</div>':''}</div>`};
+  const memDet=n=>{const t=T.find(x=>full(x)===n);return t?dtc(t):`<div class="mdet"><b>${esc(n)}</b></div>`};
   const tgrid=()=>{const cards=TM.map((x,i)=>{const ms=x.members.filter(n=>{const t=T.find(y=>full(y)===n);return t?match(t):(S.g==null&&S.k==null&&!S.q)});if(!ms.length)return '';const o=S.ot===i;
     return `<div class="tmc${o?' open':''}" data-i="${i}" style="--tc:${x.color}"><h3>${esc(x.cmd)}<span>${ms.length===x.members.length?ms.length:ms.length+'/'+x.members.length}</span></h3>${o?`<div class="mdt"><div class="dtitle">פרטי החניכים</div>${ms.map(memDet).join('')}</div>`:`<div class="ml">${ms.map(n=>`<div class="m">${esc(n)}</div>`).join('')}</div>`}</div>`}).join('');
     return `<div class="sec"><span>חלוקה לפי מפקדים</span></div><div class="hint">לחיצה ארוכה על צוות מציגה את פרטי החניכים שלו · לחיצה על צוות פתוח סוגרת אותו</div>`+(cards?`<div class="tgrid">${cards}</div>`:empty())};
@@ -295,7 +312,7 @@ function run(T,TM,d,root){
       anim(amb,[{opacity:.35},{opacity:1}],{duration:700,easing:'ease-out'});return}
     if(kind==='toggle'&&before){
       inn.querySelectorAll('.tmc').forEach(e=>{const o=before[e.dataset.i];if(!o)return;const n=e.getBoundingClientRect();const dx=o.left-n.left,dy=o.top-n.top;
-        if(e.classList.contains('open')){anim(e,[{transform:'translate('+dx+'px,'+dy+'px) scale(.9,.9)',opacity:.7},{transform:'none',opacity:1}],{duration:560,easing:SPR});e.querySelectorAll('.mdet').forEach((m,i)=>anim(m,[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:520,delay:90+i*55,easing:OUT,fill:'backwards'}))}
+        if(e.classList.contains('open')){anim(e,[{transform:'translate('+dx+'px,'+dy+'px) scale(.9,.9)',opacity:.7},{transform:'none',opacity:1}],{duration:560,easing:SPR});e.querySelectorAll('.dt').forEach((m,i)=>anim(m,[{opacity:0,transform:'translateY(14px) scale(.97)'},{opacity:1,transform:'none'}],{duration:520,delay:90+i*55,easing:OUT,fill:'backwards'}))}
         else if(Math.abs(dx)>1||Math.abs(dy)>1)anim(e,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:520,easing:SMO})})}}
   function paint(kind){kind=kind||'filter';const before=kind==='toggle'?snap():null;const prevBig=S._big,prevSw=S._swx;
     ambient();const y=scr.scrollTop;const af=document.activeElement&&document.activeElement.id==='q';inn.innerHTML=viewH()+'<div class="upd">עודכן '+esc(typeof UPDATED!=='undefined'?UPDATED:'')+'</div>';scr.scrollTop=y;if(!af)dock();rb.classList.toggle('on',!!(S.g!=null||S.k!=null||S.q));
