@@ -325,7 +325,7 @@ function run(T,TM,d,root){
     S._swx=x;S._big=bigN;if(reduce||kind==='q')return;
     if(kind==='init'||kind==='tab'){
       let dir=0;if(kind==='tab'&&prevSw!=null&&x!=null&&Math.abs(x-prevSw)>1)dir=x>prevSw?1:-1;
-      const els=[...inn.querySelectorAll('.big,.sc,.sw,.sec,.hint,.tmc,.card .row,.empty')].slice(0,kind==='init'?20:16);
+      const els=[...inn.querySelectorAll(kind==='init'?'.big,.sc,.sw,.sec,.hint,.tmc,.card .row,.empty':'.sec,.hint,.tmc,.card .row,.empty')].slice(0,kind==='init'?20:16);
       els.forEach((e,i)=>anim(e,e.classList.contains('tmc')?[{transform:'translate('+(dir*26)+'px,'+(dir?4:16)+'px) scale(.97)'},{transform:'none'}]:[{opacity:0,transform:'translate('+(dir*26)+'px,'+(dir?4:16)+'px) scale(.97)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i,16)*36,easing:OUT,fill:'backwards'}));
       if(kind==='init'){if(big&&bigN)count(big,0,bigN,900,0);inn.querySelectorAll('.cols b').forEach((b,i)=>count(b,0,+b.textContent,800,120+i*70))}
       return}
