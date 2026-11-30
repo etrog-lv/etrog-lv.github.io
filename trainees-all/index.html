@@ -230,6 +230,9 @@ html.etrog-ndark .dgrid .kv span{color:rgba(255,255,255,.72)}
 .dgrid .kv b{font-weight:700}
 .dt .lbls{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
 .dt .lbl{display:block;max-width:100%;white-space:normal;line-height:1.5;padding:6px 12px;border-radius:12px;font-size:12.5px;margin:0}
+
+.tmc{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 66%,#fff),color-mix(in srgb,var(--tc) 92%,#fff))}
+html.etrog-ndark .tmc{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 36%,rgb(60,60,72)),color-mix(in srgb,var(--tc) 20%,rgb(24,24,30)))}
 </style>
 <script src="/theme.js"></script>
 </head>
@@ -323,11 +326,11 @@ function run(T,TM,d,root){
     if(kind==='init'||kind==='tab'){
       let dir=0;if(kind==='tab'&&prevSw!=null&&x!=null&&Math.abs(x-prevSw)>1)dir=x>prevSw?1:-1;
       const els=[...inn.querySelectorAll('.big,.sc,.sw,.sec,.hint,.tmc,.card .row,.empty')].slice(0,kind==='init'?20:16);
-      els.forEach((e,i)=>anim(e,[{opacity:0,transform:'translate('+(dir*26)+'px,'+(dir?4:16)+'px) scale(.97)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i,16)*36,easing:OUT,fill:'backwards'}));
+      els.forEach((e,i)=>anim(e,e.classList.contains('tmc')?[{transform:'translate('+(dir*26)+'px,'+(dir?4:16)+'px) scale(.97)'},{transform:'none'}]:[{opacity:0,transform:'translate('+(dir*26)+'px,'+(dir?4:16)+'px) scale(.97)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i,16)*36,easing:OUT,fill:'backwards'}));
       if(kind==='init'){if(big&&bigN)count(big,0,bigN,900,0);inn.querySelectorAll('.cols b').forEach((b,i)=>count(b,0,+b.textContent,800,120+i*70))}
       return}
     if(kind==='filter'){
-      [...inn.querySelectorAll('.sec,.tmc,.card,.empty')].slice(0,8).forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY(10px) scale(.985)'},{opacity:1,transform:'none'}],{duration:380,delay:i*24,easing:OUT,fill:'backwards'}));
+      [...inn.querySelectorAll('.sec,.tmc,.card,.empty')].slice(0,8).forEach((e,i)=>anim(e,e.classList.contains('tmc')?[{transform:'translateY(10px) scale(.985)'},{transform:'none'}]:[{opacity:0,transform:'translateY(10px) scale(.985)'},{opacity:1,transform:'none'}],{duration:380,delay:i*24,easing:OUT,fill:'backwards'}));
       if(big&&prevBig!=null&&bigN!==prevBig)count(big,prevBig,bigN,520,0);
       const tp=S._tap;S._tap=null;if(tp){const b=[...inn.querySelectorAll('.sc [data-f]')].find(b=>b.dataset.f===tp.f&&b.dataset.v===tp.v&&b.classList.contains('on'));if(b)anim(b,[{transform:'scale(.9)'},{transform:'scale(1.07)',offset:.55},{transform:'scale(1)'}],{duration:480,easing:SMO})}
       anim(amb,[{opacity:.35},{opacity:1}],{duration:700,easing:'ease-out'});return}
