@@ -388,6 +388,31 @@ html.etrog-ndark .lbl.gray{background:rgba(148,163,184,.17);color:#e2e8f0;box-sh
 html.etrog-ndark .lbl.chk{background:rgba(251,146,60,.2);color:#fed7aa}
 html.etrog-ndark .amb{filter:saturate(1.3) brightness(1)}
 </style>
+<style id="etrog-dark4">
+html.etrog-ndark{--bg:#151b2e;--card:#202842;--tx2:#9aa3bd;--tx3:#5d6683;--sep:rgba(200,215,255,.12)}
+html.etrog-ndark body,html.etrog-ndark #scr{background:#151b2e}
+html.etrog-ndark .tmc{background:linear-gradient(165deg,color-mix(in srgb,var(--tc) 30%,#2a3250),color-mix(in srgb,var(--tc) 20%,#1c2340));color:rgba(255,255,255,.92);
+box-shadow:0 1px 2px rgba(0,0,0,.45),0 6px 16px rgba(8,12,30,.35),inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 .5px rgba(255,255,255,.09),inset 0 2px 0 -1px color-mix(in srgb,var(--tc) 55%,transparent)}
+html.etrog-ndark .tmc.open{background:linear-gradient(165deg,color-mix(in srgb,var(--tc) 32%,#2d3554),color-mix(in srgb,var(--tc) 22%,#1f2644));
+box-shadow:0 2px 4px rgba(0,0,0,.5),0 14px 30px rgba(8,12,30,.45),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.1),inset 0 2px 0 -1px color-mix(in srgb,var(--tc) 55%,transparent)}
+@supports (color:oklch(from red l c h)){
+html.etrog-ndark .tmc{background:linear-gradient(165deg,oklch(from var(--tc) .4 calc(c*1.05) h),oklch(from var(--tc) .31 calc(c*.95) h))}
+html.etrog-ndark .tmc.open{background:linear-gradient(165deg,oklch(from var(--tc) .42 calc(c*1.05) h),oklch(from var(--tc) .32 calc(c*.95) h))}
+}
+html.etrog-ndark .tmc h3{font-weight:600;letter-spacing:0}
+html.etrog-ndark .tmc h3 span{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+html.etrog-ndark .tmc .m+.m{border-top-color:rgba(255,255,255,.08)}
+html.etrog-ndark .tmc .m{color:rgba(255,255,255,.82)}
+html.etrog-ndark .dt{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.03));box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 .5px rgba(255,255,255,.08)}
+html.etrog-ndark .dgrid .kv span{color:rgba(255,255,255,.6)}
+html.etrog-ndark .lbl.red{background:rgba(248,113,113,.11);color:#f5b5b5;box-shadow:inset 0 0 0 .5px rgba(248,113,113,.24)}
+html.etrog-ndark .lbl.amber{background:rgba(251,191,36,.1);color:#ecd596;box-shadow:inset 0 0 0 .5px rgba(251,191,36,.22)}
+html.etrog-ndark .lbl.green{background:rgba(74,222,128,.09);color:#a9dcbc;box-shadow:inset 0 0 0 .5px rgba(74,222,128,.22)}
+html.etrog-ndark .lbl.blue{background:rgba(96,165,250,.12);color:#bcd4f5;box-shadow:inset 0 0 0 .5px rgba(96,165,250,.26)}
+html.etrog-ndark .lbl.gray{background:rgba(148,163,184,.1);color:#c9d0da;box-shadow:inset 0 0 0 .5px rgba(148,163,184,.2)}
+html.etrog-ndark .lbl.chk{background:rgba(251,146,60,.12);color:#f0c9a4}
+html.etrog-ndark .amb{filter:saturate(.9) brightness(.9);opacity:.8}
+</style>
 <style id="etrog-ptr">
 .ptr{position:fixed;top:0;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;z-index:60;display:flex;align-items:center;justify-content:center;background:var(--gl2);border:1px solid var(--gb);box-shadow:var(--gs);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ac);opacity:0;transform:translateY(-60px);pointer-events:none;will-change:transform,opacity}
 .ptr svg{width:22px;height:22px;transition:transform .15s}
