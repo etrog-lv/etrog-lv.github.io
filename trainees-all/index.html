@@ -261,7 +261,7 @@ function run(T,TM,d,root){
   const S={g:null,k:null,q:'',open:new Set(),tab:d==='H'?'t':'p',ot:-1,sq:false};
   const teamOf={};TM.forEach(x=>x.members.forEach(n=>teamOf[n]=x.cmd));
   const ttl=()=>{const g=S.g,k=S.k;if(g==null&&k==null)return 'חניכי הקורס';const gn=g==='ז'?'זכרים':g==='נ'?'נקבות':'ללא מין מצוין';if(k==null)return g==='ז'?'חניכים זכרים':g==='נ'?'חניכות':'חניכים ללא מין מצוין';if(g==null)return 'חניכי '+k;return g==='נ'?'חניכות '+k:'חניכי '+k+' · '+gn};
-  const match=t=>(S.g==null||t.gender===S.g)&&(S.k==null||t.mg===S.k)&&(!S.q||[full(t),t.city,t.mg,t.phone,tel(t),t.candidate,t.id,teamOf[full(t)]].join(' ').toLowerCase().includes(S.q.toLowerCase()));
+  const match=t=>(S.g==null||t.gender===S.g)&&(S.k==null||t.mg===S.k)&&(!S.q||[full(t),t.city,t.mg,t.phone,tel(t),t.candidate,t.id,teamOf[full(t)],t.labels.map(l=>l.t).join(' ')].join(' ').toLowerCase().includes(S.q.toLowerCase()));
   const cnt=f=>T.filter(f).length;
   root.innerHTML=`<div class="phone"><div class="amb" id="amb"></div><div class="etop"></div><div class="top"><div class="gl grp2"><button class="gb" data-a="mode" aria-label="תצוגה בהירה או כהה">${IC.mode}</button><button class="gb rst" data-a="reset" aria-label="ניקוי סינון">${IC.rst}</button><a class="gb" href="https://etrog-lv.github.io/" aria-label="לדף הבית של הקורס">${IC.home}</a></div><div class="gl tpill" id="tp">חניכי הקורס</div></div><div class="scr" id="scr"><div id="in"></div></div><div class="bot" id="bot"></div></div>`;
   const scr=root.querySelector('#scr'),inn=root.querySelector('#in'),bot=root.querySelector('#bot'),tp=root.querySelector('#tp'),amb=root.querySelector('#amb'),rb=root.querySelector('.rst');
