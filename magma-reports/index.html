@@ -121,14 +121,15 @@ op&&s.reports.map(r=>C(`div`,{key:r.id,style:{marginTop:12,paddingTop:12,borderT
 C(`div`,{style:{display:`flex`,gap:8,alignItems:`center`,flexWrap:`wrap`}},C(`span`,{className:`badge hours`},/^\d{4}-/.test(r.date||``)?fd(r.date):r.date),C(`strong`,null,r.kind===`cmd`?`דיווח מפקד`:r.violation),r.same_of&&C(`span`,{className:`badge warn`},`אותו אירוע כמו דיווח אחר`)),
 r.details&&r.details!==r.violation&&C(`div`,{style:{marginTop:6,lineHeight:1.5}},r.details),(r.commander_text||[]).map((t,i)=>C(`div`,{key:i,style:{marginTop:8,lineHeight:1.5}},C(`div`,{className:`hint`,style:{margin:0}},`מה המפקד דיווח:`),t)),
 C(`div`,{className:`hint`,style:{marginTop:6}},(r.kind===`cmd`?`נרשם ע״י: `:`דיווח: `)+(r.reporter||`—`)))))}))}
-function AllView({readerKey:k,onExpire:ex}){let C=_.createElement,[wk,sw]=_.useState(0),[ev,sev]=_.useState(!1),[d,sd]=_.useState(null),[er,ser]=_.useState(``),[q,sq]=_.useState(``),[fl,sfl]=_.useState(``),[cl,scl]=_.useState({});
-_.useEffect(()=>{sd(null);ser(``);fetch(_e+`/api/all-reports?`+(ev?`all=1`:`week=`+wk),{headers:{"X-Reader-Key":k}}).then(r=>{if(r.status===403){ex();return Promise.reject(0)}return r.ok?r.json():Promise.reject(1)}).then(sd).catch(x=>{if(x!==0)ser(`הטעינה נכשלה. נסו שוב בעוד רגע.`)})},[wk,ev]);
+function AllView({readerKey:k,onExpire:ex}){let C=_.createElement,[wk,sw]=_.useState(0),[ev,sev]=_.useState(!1),[d,sd]=_.useState(null),[er,ser]=_.useState(``),[q,sq]=_.useState(``),[fl,sfl]=_.useState(``),[cl,scl]=_.useState({}),[by,sby]=_.useState(()=>{try{return localStorage.getItem(`magma_rev_name`)||``}catch{return``}}),[ed,sed]=_.useState(null),[hh,shh]=_.useState(``),[lb,slb]=_.useState(``),[sh2,ssh]=_.useState(!1),[wn2,swn]=_.useState(!1),[nt,snt]=_.useState(``),[bz,sbz]=_.useState(!1),[em,sem]=_.useState(``),[rv,srv]=_.useState(0);
+_.useEffect(()=>{rv===0&&sd(null);ser(``);fetch(_e+`/api/all-reports?`+(ev?`all=1`:`week=`+wk),{headers:{"X-Reader-Key":k}}).then(r=>{if(r.status===403){ex();return Promise.reject(0)}return r.ok?r.json():Promise.reject(1)}).then(sd).catch(x=>{if(x!==0)ser(`הטעינה נכשלה. נסו שוב בעוד רגע.`)})},[wk,ev,rv]);
+let pickBy=n=>{sby(n);sem(``);try{localStorage.setItem(`magma_rev_name`,n)}catch{}},closeF=()=>{sed(null);shh(``);slb(``);ssh(!1);swn(!1);snt(``)},openF=(r,key)=>{if(ed===key){closeF();return}sed(key);sem(``);const p=r.pun||{};shh(p.h!=null?String(p.h):``);slb(p.l&&!/^(שבת|אזהרה)$/.test(String(p.l).replace(/[,.\s]/g,``))?p.l:``);ssh(!!p.sh);swn(!!p.wn);snt(``)},postF=async(r,dec)=>{if(!by){sem(`בחרו קודם מי מאשר.`);return}sbz(!0);sem(``);try{let rr=await fetch(_e+`/api/final/decide`,{method:`POST`,headers:{"Content-Type":`application/json`,"X-Reader-Key":k},body:JSON.stringify({kind:r.kind,id:+String(r.id).replace(/^c/,``),decision:dec,hours:dec===`change`&&hh!==``?+hh:null,label:dec===`change`?lb:``,shabbat:dec===`change`&&sh2,warning:dec===`change`&&wn2,note:nt,by_name:by})});if(rr.status===403){ex();return}if(!rr.ok){sem(rr.status===400?`לשינוי צריך שעות (בקפיצות של רבע שעה), שבת, אזהרה או סעיף.`:rr.status===409?`אפשר לאשר רק דיווח שהמפקד כבר החליט עליו.`:`השמירה לא הצליחה.`);sbz(!1);return}closeF();sbz(!1);srv(x=>x+1);return}catch{sem(`השמירה לא הצליחה.`)}sbz(!1)};
 let fd=x=>{let m=(x||``).split(`-`);return m.length===3?(+m[2])+`/`+(+m[1]):x},SL={approved:`אושר`,corrected:`תוקן`,rejected:`נדחה`,pending:`טרם נבדק`},SC={approved:`hours`,corrected:`hours`,rejected:`warn`,pending:``};
 let PT=r=>{let p=r.pun;if(!p)return``;let f=h=>h==null?``:({.5:`חצי שעה`,1:`שעה`,1.5:`שעה וחצי`,2:`שעתיים`}[h]||h+` שעות`),nz=x=>String(x||``).replace(/[,.\s]/g,``),ps=[];if(p.h)ps.push(f(p.h));if(p.sh||nz(p.l)===`שבת`)ps.push(`שבת בבסיס`);if(p.wn||nz(p.l)===`אזהרה`)ps.push(`אזהרה`);if(p.l&&nz(p.l)!==`שבת`&&nz(p.l)!==`אזהרה`&&!(p.h&&(nz(p.l)===nz(f(p.h))||p.l.startsWith(f(p.h)))))ps.push(p.l);return ps.length?ps.join(` · `):(r.final_offense&&p.src!==`final`?`נשמר סעיף, ללא עונש מוגדר`:`ללא עונש`)};let all=d&&d.items||[],qq=q.trim(),vis=all.filter(r=>(!fl||r.state===fl)&&(!qq||(r.trainee+` `+r.violation+` `+r.details+` `+r.reporter+` `+(r.commander_text||[]).join(` `)).includes(qq)));
 let cn=d&&d.counts||{};
 return C(`div`,{className:`mine`,style:{paddingBottom:110}},
 C(`div`,{className:`card`},C(`div`,{className:`card-title`},`כל הדיווחים`),
-C(`div`,{className:`hint`},`תצוגה לקריאה בלבד, כולל דיווחים שטרם נבדקו ודיווחים שנדחו. אין כאן אישור או שינוי של החלטות.`),
+C(`div`,{className:`hint`},`אפשר לאשר או לשנות עונש בכל כרטיס שהמפקד כבר החליט עליו. האישור הסופי נשמר בנפרד ולא משנה את החלטת המפקד. דיווחים שטרם נבדקו ודיווחים שנדחו מוצגים לקריאה בלבד.`),C(`div`,{className:`label`},`מי מאשר`),C(`div`,{style:{display:`flex`,gap:6,flexWrap:`wrap`}},[`אופק`,`ליאור רותם`,`אורי קרום`].map(n=>C(`button`,{key:n,className:`chip`+(by===n?` on`:``),onClick:()=>pickBy(n)},n))),
 C(`div`,{style:{display:`flex`,gap:8,alignItems:`center`,flexWrap:`wrap`,marginTop:10}},
 !ev&&C(`button`,{className:`chip`,onClick:()=>sw(Math.max(-52,wk-1))},`‹ שבוע קודם`),
 !ev&&d&&d.window&&C(`span`,{className:`hint`,style:{margin:0}},fd(d.window.from)+` – `+fd(d.window.to)),
@@ -144,6 +145,21 @@ vis.map(r=>{let op=!!cl[r.id];return C(`div`,{className:`card`,key:r.id},
 C(`button`,{className:`chip`,style:{width:`100%`,display:`flex`,justifyContent:`space-between`,gap:8,fontWeight:700,textAlign:`right`},onClick:()=>scl(x=>({...x,[r.id]:!op}))},C(`span`,null,r.trainee),C(`span`,null,fd(r.date)+` `+(op?`▾`:`◂`))),
 C(`div`,{style:{display:`flex`,gap:8,alignItems:`center`,flexWrap:`wrap`,marginTop:8}},C(`span`,{className:`badge `+SC[r.state]},SL[r.state]),C(`strong`,null,r.kind===`cmd`?`דיווח מפקד`:r.violation)),
 r.pun&&C(`div`,{style:{marginTop:6,fontWeight:700}},(r.pun.src===`final`?`העונש לאחר אישור סופי: `:r.state===`corrected`?`העונש שתוקן: `:`העונש שאושר: `)+PT(r)),
+(r.state===`approved`||r.state===`corrected`)&&C(`div`,{style:{marginTop:10,paddingTop:10,borderTop:`1px solid var(--card-border)`}},
+r.pun&&r.pun.src===`final`&&C(`div`,{style:{marginBottom:8}},C(`span`,{className:`badge hours`},`שונה באישור סופי`)),
+C(`div`,{style:{display:`flex`,gap:8,flexWrap:`wrap`}},
+(!r.pun||r.pun.src!==`final`)&&C(`button`,{className:`btn`,style:{flex:`1 1 120px`},disabled:bz||!by,onClick:()=>postF(r,`approve`)},bz&&ed===null?`שומר…`:`אשר כפי שהוצע`),
+C(`button`,{className:`chip`+(ed===r.kind+r.id?` on`:``),style:{flex:`1 1 120px`},onClick:()=>openF(r,r.kind+r.id)},ed===r.kind+r.id?`סגירה`:`שנה עונש`),
+r.pun&&r.pun.src===`final`&&C(`button`,{className:`chip`,style:{flex:`1 1 120px`},disabled:bz||!by,onClick:()=>postF(r,`clear`)},`בטל אישור סופי`)),
+!by&&C(`div`,{className:`hint`,style:{marginTop:6}},`בחרו מי מאשר בראש הדף.`),
+ed===r.kind+r.id&&C(`div`,{style:{marginTop:10}},
+C(`div`,{style:{display:`flex`,gap:6,flexWrap:`wrap`,marginBottom:6}},C(`button`,{className:`chip`+(sh2?` on`:``),onClick:()=>ssh(!sh2)},`שבת בבסיס`),C(`button`,{className:`chip`+(wn2?` on`:``),onClick:()=>swn(!wn2)},`אזהרה`)),
+C(`label`,{className:`label`},`שעות (קפיצות של רבע שעה)`),C(`input`,{className:`input`,type:`number`,inputMode:`decimal`,step:.25,min:0,max:24,value:hh,onChange:e=>shh(e.target.value)}),
+C(`label`,{className:`label`},`סעיף או כיתוב (לא חובה)`),C(`input`,{className:`input`,value:lb,onChange:e=>slb(e.target.value)}),
+C(`label`,{className:`label`},`הערה`),C(`textarea`,{className:`input textarea`,rows:2,value:nt,onChange:e=>snt(e.target.value)}),
+C(`button`,{className:`btn`,style:{marginTop:8,width:`100%`},disabled:bz||!by||(hh===``&&!lb.trim()&&!sh2&&!wn2),onClick:()=>postF(r,`change`)},bz?`שומר…`:`שמירת העונש`),
+em&&C(`div`,{className:`flag`,style:{marginTop:6}},em)),
+em&&ed!==r.kind+r.id&&C(`div`,{className:`flag`,style:{marginTop:6}},em)),
 op&&C(`div`,{style:{marginTop:10,paddingTop:10,borderTop:`1px solid var(--card-border)`}},
 r.details&&r.details!==r.violation&&C(`div`,{style:{lineHeight:1.5}},r.details),
 (r.commander_text||[]).map((t,i)=>C(`div`,{key:i,style:{marginTop:8,lineHeight:1.5}},C(`div`,{className:`hint`,style:{margin:0}},`מה המפקד דיווח:`),t)),
